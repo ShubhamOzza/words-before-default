@@ -1,0 +1,43 @@
+{
+  "keyword_rules_on_non_gold": {
+    "n": 3799,
+    "contest_rule": {
+      "teacher_positives": 1692,
+      "recall": 0.514,
+      "precision": 0.565,
+      "flag_rate": 0.406
+    },
+    "stop_rule": {
+      "teacher_positives": 456,
+      "recall": 0.336,
+      "precision": 0.586,
+      "flag_rate": 0.069
+    },
+    "third_party_rule": {
+      "teacher_positives": 360,
+      "recall": 0.536,
+      "precision": 0.71,
+      "flag_rate": 0.072
+    }
+  },
+  "student_thresholds_on_val": {
+    "n_val": 380,
+    "target_recall": 0.9,
+    "contest": {
+      "threshold": 0.18,
+      "teacher_positives": 170,
+      "val_recall": 0.9,
+      "val_precision": 0.689,
+      "val_flag_rate": 0.584,
+      "val_recall_at_0.5": 0.788
+    },
+    "stop_contact": {
+      "threshold": 0.13,
+      "teacher_positives": 37,
+      "val_recall": 0.919,
+      "val_precision": 0.337,
+      "val_flag_rate": 0.266,
+      "val_recall_at_0.5": 0.784
+    }
+  }
+}

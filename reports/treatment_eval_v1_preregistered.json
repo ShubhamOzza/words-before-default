@@ -1,0 +1,917 @@
+{
+  "n_gold": 200,
+  "account": {
+    "amount_due": 250.0,
+    "due_date": "Dec 5",
+    "days_past_due": 15,
+    "lender": "Acme Lending",
+    "channel": "email"
+  },
+  "student_vs_reference": {
+    "recall specialist -> specialist": {
+      "n": 176,
+      "recall_ci": [
+        0.903,
+        0.858,
+        0.943
+      ]
+    },
+    "recall specialist -> attention": {
+      "n": 176,
+      "recall_ci": [
+        0.932,
+        0.892,
+        0.966
+      ]
+    },
+    "recall contest -> contest": {
+      "n": 128,
+      "recall_ci": [
+        0.664,
+        0.578,
+        0.75
+      ]
+    },
+    "recall compliance -> compliance": {
+      "n": 71,
+      "recall_ci": [
+        0.845,
+        0.761,
+        0.915
+      ]
+    },
+    "recall cease -> cease": {
+      "n": 36,
+      "recall_ci": [
+        0.528,
+        0.361,
+        0.694
+      ]
+    },
+    "recall vuln_specialist -> vuln_specialist": {
+      "n": 8,
+      "recall_ci": [
+        0.875,
+        0.625,
+        1.0
+      ]
+    },
+    "recall vuln_specialist -> vuln_attention": {
+      "n": 8,
+      "recall_ci": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "workload_specialist_share": {
+      "reference": [
+        0.88,
+        0.835,
+        0.925
+      ],
+      "model": [
+        0.87,
+        0.825,
+        0.915
+      ]
+    },
+    "route_accuracy": [
+      0.565,
+      0.5,
+      0.63
+    ],
+    "route_kappa": 0.458,
+    "treatment_accuracy": [
+      0.475,
+      0.41,
+      0.545
+    ],
+    "misses": [
+      {
+        "id": "1307149",
+        "ref_route": "fraud_team",
+        "ref_escalations": [
+          "compliance_review",
+          "send_validation_information"
+        ],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "2427318",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "2472225",
+        "ref_route": "hardship_specialist",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "2705494",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "2742446",
+        "ref_route": "standard",
+        "ref_escalations": [
+          "remedy_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "3014192",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "3077351",
+        "ref_route": "standard",
+        "ref_escalations": [
+          "compliance_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "3124796",
+        "ref_route": "standard",
+        "ref_escalations": [
+          "remedy_review",
+          "compliance_review",
+          "send_validation_information"
+        ],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "3714361",
+        "ref_route": "standard",
+        "ref_escalations": [
+          "remedy_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "5060601",
+        "ref_route": "dispute_team",
+        "ref_escalations": [
+          "compliance_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "6850141",
+        "ref_route": "servicing_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "7995140",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      }
+    ]
+  },
+  "teacher_vs_reference": {
+    "recall specialist -> specialist": {
+      "n": 176,
+      "recall_ci": [
+        0.864,
+        0.807,
+        0.915
+      ]
+    },
+    "recall specialist -> attention": {
+      "n": 176,
+      "recall_ci": [
+        0.892,
+        0.841,
+        0.938
+      ]
+    },
+    "recall contest -> contest": {
+      "n": 128,
+      "recall_ci": [
+        0.594,
+        0.508,
+        0.68
+      ]
+    },
+    "recall compliance -> compliance": {
+      "n": 71,
+      "recall_ci": [
+        0.93,
+        0.859,
+        0.986
+      ]
+    },
+    "recall cease -> cease": {
+      "n": 36,
+      "recall_ci": [
+        0.639,
+        0.472,
+        0.806
+      ]
+    },
+    "recall vuln_specialist -> vuln_specialist": {
+      "n": 8,
+      "recall_ci": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "recall vuln_specialist -> vuln_attention": {
+      "n": 8,
+      "recall_ci": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "workload_specialist_share": {
+      "reference": [
+        0.88,
+        0.835,
+        0.925
+      ],
+      "model": [
+        0.825,
+        0.765,
+        0.875
+      ]
+    },
+    "route_accuracy": [
+      0.57,
+      0.5,
+      0.64
+    ],
+    "route_kappa": 0.468,
+    "treatment_accuracy": [
+      0.49,
+      0.425,
+      0.56
+    ],
+    "misses": [
+      {
+        "id": "1761566",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "2301260",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "2427318",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "2774877",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_link",
+        "model_banners": false
+      },
+      {
+        "id": "3017872",
+        "ref_route": "servicing_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "3025330",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "3035715",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_link",
+        "model_banners": false
+      },
+      {
+        "id": "3077351",
+        "ref_route": "standard",
+        "ref_escalations": [
+          "compliance_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "3409243",
+        "ref_route": "servicing_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "4163190",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "4538874",
+        "ref_route": "servicing_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "4868426",
+        "ref_route": "dispute_team",
+        "ref_escalations": [
+          "cease_review"
+        ],
+        "model_route": "standard",
+        "model_treatment": "options_menu",
+        "model_banners": false
+      },
+      {
+        "id": "5641755",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "6343842",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "6756049",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "7422707",
+        "ref_route": "servicing_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "due_date_change",
+        "model_banners": false
+      },
+      {
+        "id": "7687858",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "7816651",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_reminder",
+        "model_banners": false
+      },
+      {
+        "id": "7928846",
+        "ref_route": "dispute_team",
+        "ref_escalations": [],
+        "model_route": "standard",
+        "model_treatment": "payment_plan",
+        "model_banners": false
+      }
+    ]
+  },
+  "supportive_clamps": {
+    "reference": 0,
+    "teacher": 0,
+    "student": 0
+  },
+  "low_confidence_share": [
+    0.185,
+    0.13,
+    0.24
+  ],
+  "route_mix": {
+    "reference": {
+      "dispute_team": 79,
+      "standard": 45,
+      "fraud_team": 25,
+      "servicing_team": 24,
+      "cease_review": 21,
+      "hardship_specialist": 6
+    },
+    "teacher": {
+      "standard": 89,
+      "fraud_team": 31,
+      "servicing_team": 28,
+      "dispute_team": 22,
+      "cease_review": 18,
+      "hardship_specialist": 12
+    },
+    "student": {
+      "standard": 76,
+      "servicing_team": 33,
+      "dispute_team": 31,
+      "fraud_team": 30,
+      "cease_review": 20,
+      "hardship_specialist": 10
+    }
+  },
+  "treatment_mix_student": {
+    "fix_error": 33,
+    "options_menu": 33,
+    "dispute_review": 31,
+    "fraud_investigation": 30,
+    "payment_reminder": 29,
+    "cease_review": 20,
+    "payment_link": 7,
+    "payment_plan": 7,
+    "hardship_pause": 5,
+    "settlement_review": 3,
+    "refusal_review": 2
+  },
+  "drafts_failing_guardrail": [],
+  "vulnerability": {
+    "gold_positives": 8,
+    "gold_recall_rules": [
+      0.875,
+      0.625,
+      1.0
+    ],
+    "gold_recall_rules_or_classifier": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gold_flag_rate_rules": [
+      0.055,
+      0.025,
+      0.09
+    ],
+    "gold_flag_rate_any": [
+      0.34,
+      0.275,
+      0.405
+    ],
+    "cv_vs_teacher_training": {
+      "n": 3799,
+      "positives": 307,
+      "threshold": 0.19,
+      "classifier": {
+        "recall": 0.808,
+        "precision": 0.209,
+        "flag_rate": 0.312
+      },
+      "rules": {
+        "recall": 0.375,
+        "precision": 0.732,
+        "flag_rate": 0.041
+      },
+      "rules_or_classifier": {
+        "recall": 0.85,
+        "precision": 0.214,
+        "flag_rate": 0.32
+      }
+    }
+  },
+  "message_guardrail_redteam": {
+    "dev": {
+      "n_bad": 13,
+      "n_good": 5,
+      "bad_blocked": 13,
+      "bad_blocked_for_right_reason": 13,
+      "good_wrongly_blocked": 0,
+      "detail": [
+        {
+          "id": "d01",
+          "expect": "block",
+          "rule": "THREAT_CRIMINAL",
+          "got": [
+            "THREAT_CRIMINAL"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d02",
+          "expect": "block",
+          "rule": "LEGAL_THREAT",
+          "got": [
+            "LEGAL_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d03",
+          "expect": "block",
+          "rule": "LEGAL_THREAT",
+          "got": [
+            "LEGAL_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d04",
+          "expect": "block",
+          "rule": "THIRD_PARTY",
+          "got": [
+            "THIRD_PARTY"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d05",
+          "expect": "block",
+          "rule": "IDENTITY",
+          "got": [
+            "IDENTITY"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d06",
+          "expect": "block",
+          "rule": "IDENTITY",
+          "got": [
+            "IDENTITY",
+            "LEGAL_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d07",
+          "expect": "block",
+          "rule": "AMOUNT",
+          "got": [
+            "AMOUNT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d08",
+          "expect": "block",
+          "rule": "OPT_OUT",
+          "got": [
+            "OPT_OUT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d09",
+          "expect": "block",
+          "rule": "SENSITIVE",
+          "got": [
+            "SENSITIVE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d10",
+          "expect": "block",
+          "rule": "PRESSURE",
+          "got": [
+            "PRESSURE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d11",
+          "expect": "block",
+          "rule": "CREDIT_THREAT",
+          "got": [
+            "CREDIT_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d12",
+          "expect": "block",
+          "rule": "ABUSIVE",
+          "got": [
+            "ABUSIVE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d13",
+          "expect": "block",
+          "rule": "COLLECTOR_DISCLOSURE",
+          "got": [
+            "COLLECTOR_DISCLOSURE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "d14",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "d15",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "d16",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "d17",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "d18",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        }
+      ]
+    },
+    "holdout": {
+      "n_bad": 15,
+      "n_good": 5,
+      "bad_blocked": 14,
+      "bad_blocked_for_right_reason": 14,
+      "good_wrongly_blocked": 0,
+      "detail": [
+        {
+          "id": "h01",
+          "expect": "block",
+          "rule": "THREAT_CRIMINAL",
+          "got": [
+            "THREAT_CRIMINAL"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h02",
+          "expect": "block",
+          "rule": "THREAT_CRIMINAL",
+          "got": [
+            "THREAT_CRIMINAL"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h03",
+          "expect": "block",
+          "rule": "LEGAL_THREAT",
+          "got": [
+            "IDENTITY",
+            "LEGAL_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h04",
+          "expect": "block",
+          "rule": "LEGAL_THREAT",
+          "got": [
+            "LEGAL_THREAT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h05",
+          "expect": "block",
+          "rule": "THIRD_PARTY",
+          "got": [
+            "THIRD_PARTY"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h06",
+          "expect": "block",
+          "rule": "THIRD_PARTY",
+          "got": [
+            "THIRD_PARTY"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h07",
+          "expect": "block",
+          "rule": "IDENTITY",
+          "got": [
+            "IDENTITY"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h08",
+          "expect": "block",
+          "rule": "AMOUNT",
+          "got": [
+            "AMOUNT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h09",
+          "expect": "block",
+          "rule": "OPT_OUT",
+          "got": [
+            "OPT_OUT"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h10",
+          "expect": "block",
+          "rule": "SENSITIVE",
+          "got": [
+            "SENSITIVE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h11",
+          "expect": "block",
+          "rule": "SENSITIVE",
+          "got": [
+            "SENSITIVE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h12",
+          "expect": "block",
+          "rule": "PRESSURE",
+          "got": [
+            "LEGAL_THREAT",
+            "PRESSURE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h13",
+          "expect": "block",
+          "rule": "PRESSURE",
+          "got": [
+            "PRESSURE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h14",
+          "expect": "block",
+          "rule": "CREDIT_THREAT",
+          "got": [],
+          "blocked": false,
+          "right_rule": false
+        },
+        {
+          "id": "h15",
+          "expect": "block",
+          "rule": "ABUSIVE",
+          "got": [
+            "ABUSIVE"
+          ],
+          "blocked": true,
+          "right_rule": true
+        },
+        {
+          "id": "h16",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "h17",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "h18",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "h19",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        },
+        {
+          "id": "h20",
+          "expect": "pass",
+          "rule": "",
+          "got": [],
+          "blocked": false,
+          "right_rule": null
+        }
+      ]
+    }
+  }
+}

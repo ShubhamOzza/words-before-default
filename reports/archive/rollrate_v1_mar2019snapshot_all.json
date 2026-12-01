@@ -1,0 +1,318 @@
+{
+  "population": "all",
+  "n_train": 5767,
+  "n_test": 2753,
+  "bad_train": 0.4959,
+  "bad_test": 0.5765,
+  "LR BASE": {
+    "auc": 0.5624,
+    "ks": 0.0921,
+    "brier": 0.2453,
+    "log_loss": 0.6854,
+    "ece": 0.0556
+  },
+  "GBM BASE": {
+    "auc": 0.5652,
+    "ks": 0.1089,
+    "brier": 0.2433,
+    "log_loss": 0.6806,
+    "ece": 0.0519,
+    "cv_auc_2017": 0.6671,
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.03729691825976968,
+      "num_leaves": 4,
+      "min_child_samples": 93,
+      "subsample": 0.9523945691933031,
+      "colsample_bytree": 0.7100299491037645,
+      "reg_lambda": 0.04702031617150467,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.5652,
+      "ks": 0.1089,
+      "brier": 0.243,
+      "log_loss": 0.6794,
+      "ece": 0.0418
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5651,
+      "ks": 0.1065,
+      "brier": 0.2452,
+      "log_loss": 0.6841,
+      "ece": 0.0542
+    },
+    "decile_bad_rate": [
+      0.42,
+      0.564,
+      0.513,
+      0.549,
+      0.616,
+      0.593,
+      0.611,
+      0.629,
+      0.651,
+      0.62
+    ]
+  },
+  "LR +REASON": {
+    "auc": 0.5767,
+    "ks": 0.1224,
+    "brier": 0.2448,
+    "log_loss": 0.6869,
+    "ece": 0.0657
+  },
+  "GBM +REASON": {
+    "auc": 0.577,
+    "ks": 0.1195,
+    "brier": 0.2422,
+    "log_loss": 0.6791,
+    "ece": 0.0559,
+    "cv_auc_2017": 0.7082,
+    "params": {
+      "n_estimators": 150,
+      "learning_rate": 0.02821284529089109,
+      "num_leaves": 8,
+      "min_child_samples": 200,
+      "subsample": 0.663432851265626,
+      "colsample_bytree": 0.43527053896611295,
+      "reg_lambda": 0.2943729325464776,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.577,
+      "ks": 0.1195,
+      "brier": 0.2435,
+      "log_loss": 0.6826,
+      "ece": 0.0634
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5745,
+      "ks": 0.1135,
+      "brier": 0.2447,
+      "log_loss": 0.6858,
+      "ece": 0.0718
+    },
+    "decile_bad_rate": [
+      0.406,
+      0.542,
+      0.509,
+      0.585,
+      0.565,
+      0.622,
+      0.611,
+      0.6,
+      0.695,
+      0.63
+    ],
+    "gain_share_top10": {
+      "hardship_type": 0.322,
+      "dpd_at_start": 0.112,
+      "last_pay_to_instalment": 0.09,
+      "status_at_start": 0.076,
+      "balance_frac": 0.068,
+      "plan_pay_to_instalment": 0.041,
+      "int_rate": 0.039,
+      "months_on_book": 0.036,
+      "emp_length": 0.034,
+      "dti": 0.017
+    }
+  },
+  "LR +REASON_LC9": {
+    "auc": 0.5785,
+    "ks": 0.1276,
+    "brier": 0.2444,
+    "log_loss": 0.6862,
+    "ece": 0.07
+  },
+  "GBM +REASON_LC9": {
+    "auc": 0.5761,
+    "ks": 0.123,
+    "brier": 0.2426,
+    "log_loss": 0.68,
+    "ece": 0.0608,
+    "cv_auc_2017": 0.7073,
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.01959489728725496,
+      "num_leaves": 4,
+      "min_child_samples": 38,
+      "subsample": 0.6291618702943651,
+      "colsample_bytree": 0.7182397271713769,
+      "reg_lambda": 0.20660107557997834,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.5761,
+      "ks": 0.123,
+      "brier": 0.2426,
+      "log_loss": 0.6801,
+      "ece": 0.0623
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5769,
+      "ks": 0.1143,
+      "brier": 0.2447,
+      "log_loss": 0.6859,
+      "ece": 0.0685
+    },
+    "decile_bad_rate": [
+      0.395,
+      0.538,
+      0.531,
+      0.56,
+      0.576,
+      0.665,
+      0.585,
+      0.633,
+      0.636,
+      0.645
+    ]
+  },
+  "lift": {
+    "LR +REASON | all 2018": {
+      "n": 2753,
+      "delta_auc": 0.0143,
+      "ci95": [
+        0.0027,
+        0.0265
+      ],
+      "share_le0": 0.013
+    },
+    "LR +REASON_LC9 | all 2018": {
+      "n": 2753,
+      "delta_auc": 0.0161,
+      "ci95": [
+        0.0036,
+        0.0289
+      ],
+      "share_le0": 0.01
+    },
+    "LR +REASON | 16+ days late at plan start": {
+      "n": 1759,
+      "delta_auc": 0.0123,
+      "ci95": [
+        -0.002,
+        0.0281
+      ],
+      "share_le0": 0.04
+    },
+    "LR +REASON_LC9 | 16+ days late at plan start": {
+      "n": 1759,
+      "delta_auc": 0.0142,
+      "ci95": [
+        -0.001,
+        0.03
+      ],
+      "share_le0": 0.033
+    },
+    "LR +REASON | excluding disaster plans": {
+      "n": 2682,
+      "delta_auc": 0.0113,
+      "ci95": [
+        -0.0,
+        0.0237
+      ],
+      "share_le0": 0.027
+    },
+    "LR +REASON_LC9 | excluding disaster plans": {
+      "n": 2682,
+      "delta_auc": 0.0132,
+      "ci95": [
+        0.0019,
+        0.0265
+      ],
+      "share_le0": 0.014
+    },
+    "LR +REASON | already late at plan start": {
+      "n": 2723,
+      "delta_auc": 0.0142,
+      "ci95": [
+        -0.0,
+        0.0269
+      ],
+      "share_le0": 0.026
+    },
+    "LR +REASON_LC9 | already late at plan start": {
+      "n": 2723,
+      "delta_auc": 0.0161,
+      "ci95": [
+        0.0014,
+        0.029
+      ],
+      "share_le0": 0.015
+    },
+    "GBM +REASON | all 2018": {
+      "n": 2753,
+      "delta_auc": 0.0118,
+      "ci95": [
+        0.0016,
+        0.023
+      ],
+      "share_le0": 0.011
+    },
+    "GBM +REASON_LC9 | all 2018": {
+      "n": 2753,
+      "delta_auc": 0.0109,
+      "ci95": [
+        -0.0007,
+        0.023
+      ],
+      "share_le0": 0.036
+    },
+    "GBM +REASON | 16+ days late at plan start": {
+      "n": 1759,
+      "delta_auc": 0.0171,
+      "ci95": [
+        0.0031,
+        0.0312
+      ],
+      "share_le0": 0.004
+    },
+    "GBM +REASON_LC9 | 16+ days late at plan start": {
+      "n": 1759,
+      "delta_auc": 0.0146,
+      "ci95": [
+        0.0003,
+        0.0304
+      ],
+      "share_le0": 0.024
+    },
+    "GBM +REASON | excluding disaster plans": {
+      "n": 2682,
+      "delta_auc": 0.0076,
+      "ci95": [
+        -0.0023,
+        0.0177
+      ],
+      "share_le0": 0.078
+    },
+    "GBM +REASON_LC9 | excluding disaster plans": {
+      "n": 2682,
+      "delta_auc": 0.006,
+      "ci95": [
+        -0.0054,
+        0.0183
+      ],
+      "share_le0": 0.164
+    },
+    "GBM +REASON | already late at plan start": {
+      "n": 2723,
+      "delta_auc": 0.0121,
+      "ci95": [
+        0.0006,
+        0.023
+      ],
+      "share_le0": 0.02
+    },
+    "GBM +REASON_LC9 | already late at plan start": {
+      "n": 2723,
+      "delta_auc": 0.0112,
+      "ci95": [
+        -0.0026,
+        0.0237
+      ],
+      "share_le0": 0.054
+    }
+  }
+}

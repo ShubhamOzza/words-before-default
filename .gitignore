@@ -1,0 +1,28 @@
+# Private planning notes (not for the shared repo)
+Project_Context_Handoff.txt
+CompanyHistory.txt
+Proposal_Email.txt
+
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.ipynb_checkpoints/
+.env
+mlruns/
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+models/*
+!models/.gitkeep
+*.parquet
+*.csv
+!data/synthetic/*.csv
+
+deploy/_staging/
+reports/demo/
+
+# private publish-scan name list (never published)
+deploy/forbidden_patterns.txt
+deploy/_github/

@@ -1,0 +1,306 @@
+{
+  "distilroberta-base": {
+    "hardship_type": {
+      "acc": 0.525,
+      "kappa": 0.432,
+      "kappa_ci95": [
+        0.356,
+        0.512
+      ],
+      "macro_f1": 0.377,
+      "minus_teacher_kappa_ci95": [
+        -0.117,
+        0.027
+      ],
+      "vs_teacher_kappa": 0.534
+    },
+    "hardship_group": {
+      "acc": 0.64,
+      "kappa": 0.416,
+      "kappa_ci95": [
+        0.316,
+        0.514
+      ],
+      "macro_f1": 0.598,
+      "minus_teacher_kappa_ci95": [
+        -0.152,
+        0.024
+      ],
+      "vs_teacher_kappa": 0.557,
+      "by_confidence": {
+        "top_100pct": 0.64,
+        "top_80pct": 0.713,
+        "top_60pct": 0.783
+      }
+    },
+    "ability_to_pay": {
+      "acc": 0.81,
+      "kappa": 0.42,
+      "kappa_ci95": [
+        0.287,
+        0.535
+      ],
+      "macro_f1": 0.473,
+      "minus_teacher_kappa_ci95": [
+        -0.287,
+        0.008
+      ],
+      "vs_teacher_kappa": 0.362
+    },
+    "intent_to_pay": {
+      "acc": 0.67,
+      "kappa": 0.46,
+      "kappa_ci95": [
+        0.361,
+        0.557
+      ],
+      "macro_f1": 0.652,
+      "minus_teacher_kappa_ci95": [
+        -0.254,
+        -0.051
+      ],
+      "vs_teacher_kappa": 0.603
+    },
+    "requested_remedy": {
+      "acc": 0.485,
+      "kappa": 0.328,
+      "kappa_ci95": [
+        0.246,
+        0.405
+      ],
+      "macro_f1": 0.268,
+      "minus_teacher_kappa_ci95": [
+        -0.31,
+        -0.1
+      ],
+      "vs_teacher_kappa": 0.36
+    },
+    "distress": {
+      "acc": 0.615,
+      "kappa": 0.437,
+      "kappa_ci95": [
+        0.34,
+        0.525
+      ],
+      "macro_f1": 0.608,
+      "minus_teacher_kappa_ci95": [
+        -0.166,
+        0.013
+      ],
+      "vs_teacher_kappa": 0.616
+    },
+    "reg_f_5": {
+      "precision": 0.405,
+      "recall": 0.626,
+      "f1": 0.492,
+      "exact_set_match": 0.43,
+      "per_label": {
+        "excessive_calls": {
+          "ref_n": 27,
+          "cand_n": 28,
+          "f1": 0.582
+        },
+        "threats_or_harassment": {
+          "ref_n": 40,
+          "cand_n": 41,
+          "f1": 0.716
+        },
+        "third_party_contact": {
+          "ref_n": 19,
+          "cand_n": 27,
+          "f1": 0.522
+        },
+        "contact_at_work_or_inconvenient_time": {
+          "ref_n": 16,
+          "cand_n": 28,
+          "f1": 0.591
+        },
+        "debt_not_validated": {
+          "ref_n": 21,
+          "cand_n": 66,
+          "f1": 0.161
+        }
+      }
+    },
+    "reg_f_any_f1": 0.615,
+    "speed": {
+      "cpu_ms_per_complaint_batched": 45.9,
+      "cpu_ms_single_complaint": 53.1
+    },
+    "meta": {
+      "base_model": "distilroberta-base",
+      "best": {
+        "epoch": 4,
+        "hardship_type": 0.5426,
+        "ability_to_pay": 0.3988,
+        "intent_to_pay": 0.5459,
+        "requested_remedy": 0.4356,
+        "distress": 0.5681,
+        "reg_f_f1": 0.3631,
+        "mean": 0.4757
+      },
+      "reg_f_thresholds": [
+        0.3,
+        0.45,
+        0.35,
+        0.25,
+        0.2
+      ],
+      "max_len": 384,
+      "n_train": 3419,
+      "n_val": 380
+    }
+  },
+  "roberta-base": {
+    "hardship_type": {
+      "acc": 0.575,
+      "kappa": 0.489,
+      "kappa_ci95": [
+        0.414,
+        0.575
+      ],
+      "macro_f1": 0.416,
+      "minus_teacher_kappa_ci95": [
+        -0.051,
+        0.082
+      ],
+      "vs_teacher_kappa": 0.6
+    },
+    "hardship_group": {
+      "acc": 0.695,
+      "kappa": 0.495,
+      "kappa_ci95": [
+        0.391,
+        0.595
+      ],
+      "macro_f1": 0.662,
+      "minus_teacher_kappa_ci95": [
+        -0.083,
+        0.103
+      ],
+      "vs_teacher_kappa": 0.617,
+      "by_confidence": {
+        "top_100pct": 0.695,
+        "top_80pct": 0.744,
+        "top_60pct": 0.817
+      }
+    },
+    "ability_to_pay": {
+      "acc": 0.815,
+      "kappa": 0.451,
+      "kappa_ci95": [
+        0.326,
+        0.566
+      ],
+      "macro_f1": 0.481,
+      "minus_teacher_kappa_ci95": [
+        -0.226,
+        0.012
+      ],
+      "vs_teacher_kappa": 0.446
+    },
+    "intent_to_pay": {
+      "acc": 0.715,
+      "kappa": 0.536,
+      "kappa_ci95": [
+        0.436,
+        0.63
+      ],
+      "macro_f1": 0.697,
+      "minus_teacher_kappa_ci95": [
+        -0.172,
+        0.026
+      ],
+      "vs_teacher_kappa": 0.643
+    },
+    "requested_remedy": {
+      "acc": 0.505,
+      "kappa": 0.358,
+      "kappa_ci95": [
+        0.282,
+        0.438
+      ],
+      "macro_f1": 0.306,
+      "minus_teacher_kappa_ci95": [
+        -0.273,
+        -0.072
+      ],
+      "vs_teacher_kappa": 0.425
+    },
+    "distress": {
+      "acc": 0.64,
+      "kappa": 0.472,
+      "kappa_ci95": [
+        0.382,
+        0.562
+      ],
+      "macro_f1": 0.637,
+      "minus_teacher_kappa_ci95": [
+        -0.111,
+        0.03
+      ],
+      "vs_teacher_kappa": 0.718
+    },
+    "reg_f_5": {
+      "precision": 0.497,
+      "recall": 0.675,
+      "f1": 0.572,
+      "exact_set_match": 0.575,
+      "per_label": {
+        "excessive_calls": {
+          "ref_n": 27,
+          "cand_n": 32,
+          "f1": 0.576
+        },
+        "threats_or_harassment": {
+          "ref_n": 40,
+          "cand_n": 49,
+          "f1": 0.809
+        },
+        "third_party_contact": {
+          "ref_n": 19,
+          "cand_n": 26,
+          "f1": 0.533
+        },
+        "contact_at_work_or_inconvenient_time": {
+          "ref_n": 16,
+          "cand_n": 33,
+          "f1": 0.49
+        },
+        "debt_not_validated": {
+          "ref_n": 21,
+          "cand_n": 27,
+          "f1": 0.25
+        }
+      }
+    },
+    "reg_f_any_f1": 0.719,
+    "speed": {
+      "cpu_ms_per_complaint_batched": 118.6,
+      "cpu_ms_single_complaint": 125.9
+    },
+    "meta": {
+      "base_model": "roberta-base",
+      "best": {
+        "epoch": 4,
+        "hardship_type": 0.5761,
+        "ability_to_pay": 0.494,
+        "intent_to_pay": 0.605,
+        "requested_remedy": 0.547,
+        "distress": 0.6387,
+        "reg_f_f1": 0.437,
+        "mean": 0.5496
+      },
+      "reg_f_thresholds": [
+        0.3,
+        0.4,
+        0.35,
+        0.25,
+        0.3
+      ],
+      "max_len": 384,
+      "n_train": 3419,
+      "n_val": 380
+    }
+  }
+}

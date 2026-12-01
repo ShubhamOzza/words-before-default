@@ -1,0 +1,10 @@
+# Text models. Install after requirements.txt.
+# Local (CPU): pip install -r requirements-nlp.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# Colab/Kaggle (GPU): torch is preinstalled; skip the torch line.
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=2.7
+datasets>=2.19
+# LLM labelling (free tiers). Keys go in .env, never in code.
+google-generativeai>=0.5
+groq>=0.9

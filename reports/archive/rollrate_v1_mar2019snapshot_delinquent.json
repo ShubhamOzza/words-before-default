@@ -1,0 +1,246 @@
+{
+  "population": "delinquent",
+  "n_train": 2848,
+  "n_test": 2682,
+  "bad_train": 0.6513,
+  "bad_test": 0.5846,
+  "LR BASE": {
+    "auc": 0.559,
+    "ks": 0.1015,
+    "brier": 0.2476,
+    "log_loss": 0.6925,
+    "ece": 0.0728
+  },
+  "GBM BASE": {
+    "auc": 0.5567,
+    "ks": 0.1047,
+    "brier": 0.2463,
+    "log_loss": 0.6883,
+    "ece": 0.0639,
+    "cv_auc_2017": 0.5972,
+    "params": {
+      "n_estimators": 150,
+      "learning_rate": 0.016773743303575842,
+      "num_leaves": 13,
+      "min_child_samples": 126,
+      "subsample": 0.6285132718282349,
+      "colsample_bytree": 0.5951374377727215,
+      "reg_lambda": 0.18780260772128782,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.5567,
+      "ks": 0.1047,
+      "brier": 0.2457,
+      "log_loss": 0.6865,
+      "ece": 0.0615
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5571,
+      "ks": 0.0996,
+      "brier": 0.2488,
+      "log_loss": 0.7033,
+      "ece": 0.0687
+    },
+    "decile_bad_rate": [
+      0.465,
+      0.552,
+      0.515,
+      0.593,
+      0.571,
+      0.627,
+      0.646,
+      0.604,
+      0.657,
+      0.617
+    ]
+  },
+  "LR +REASON": {
+    "auc": 0.5643,
+    "ks": 0.1209,
+    "brier": 0.247,
+    "log_loss": 0.6922,
+    "ece": 0.0698
+  },
+  "GBM +REASON": {
+    "auc": 0.5606,
+    "ks": 0.1074,
+    "brier": 0.2448,
+    "log_loss": 0.6846,
+    "ece": 0.0617,
+    "cv_auc_2017": 0.6056,
+    "params": {
+      "n_estimators": 150,
+      "learning_rate": 0.015703008378806716,
+      "num_leaves": 6,
+      "min_child_samples": 78,
+      "subsample": 0.7554709158757928,
+      "colsample_bytree": 0.5628094190643376,
+      "reg_lambda": 2.0651425578959257,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.5606,
+      "ks": 0.1074,
+      "brier": 0.245,
+      "log_loss": 0.6852,
+      "ece": 0.0603
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5587,
+      "ks": 0.0986,
+      "brier": 0.2465,
+      "log_loss": 0.6911,
+      "ece": 0.0608
+    },
+    "decile_bad_rate": [
+      0.465,
+      0.519,
+      0.537,
+      0.59,
+      0.623,
+      0.586,
+      0.612,
+      0.642,
+      0.653,
+      0.621
+    ],
+    "gain_share_top10": {
+      "balance_frac": 0.259,
+      "hardship_type": 0.09,
+      "revol_util": 0.079,
+      "months_on_book": 0.07,
+      "plan_pay_to_instalment": 0.06,
+      "emp_length": 0.055,
+      "mort_acc": 0.045,
+      "revol_bal": 0.043,
+      "annual_inc": 0.041,
+      "installment": 0.037
+    }
+  },
+  "LR +REASON_LC9": {
+    "auc": 0.5662,
+    "ks": 0.1273,
+    "brier": 0.2467,
+    "log_loss": 0.6917,
+    "ece": 0.0669
+  },
+  "GBM +REASON_LC9": {
+    "auc": 0.5621,
+    "ks": 0.1127,
+    "brier": 0.2445,
+    "log_loss": 0.684,
+    "ece": 0.0612,
+    "cv_auc_2017": 0.6091,
+    "params": {
+      "n_estimators": 150,
+      "learning_rate": 0.015703008378806716,
+      "num_leaves": 6,
+      "min_child_samples": 78,
+      "subsample": 0.7554709158757928,
+      "colsample_bytree": 0.5628094190643376,
+      "reg_lambda": 2.0651425578959257,
+      "subsample_freq": 1
+    },
+    "calibrated_platt": {
+      "auc": 0.5621,
+      "ks": 0.1127,
+      "brier": 0.2447,
+      "log_loss": 0.6849,
+      "ece": 0.0595
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5614,
+      "ks": 0.106,
+      "brier": 0.2462,
+      "log_loss": 0.6915,
+      "ece": 0.0604
+    },
+    "decile_bad_rate": [
+      0.45,
+      0.534,
+      0.53,
+      0.567,
+      0.634,
+      0.593,
+      0.657,
+      0.608,
+      0.664,
+      0.61
+    ]
+  },
+  "lift": {
+    "LR +REASON | all 2018": {
+      "n": 2682,
+      "delta_auc": 0.0053,
+      "ci95": [
+        -0.0029,
+        0.0146
+      ],
+      "share_le0": 0.105
+    },
+    "LR +REASON_LC9 | all 2018": {
+      "n": 2682,
+      "delta_auc": 0.0072,
+      "ci95": [
+        -0.0016,
+        0.0175
+      ],
+      "share_le0": 0.053
+    },
+    "LR +REASON | 16+ days late at plan start": {
+      "n": 1739,
+      "delta_auc": 0.0001,
+      "ci95": [
+        -0.011,
+        0.0115
+      ],
+      "share_le0": 0.512
+    },
+    "LR +REASON_LC9 | 16+ days late at plan start": {
+      "n": 1739,
+      "delta_auc": 0.0026,
+      "ci95": [
+        -0.0088,
+        0.0148
+      ],
+      "share_le0": 0.341
+    },
+    "GBM +REASON | all 2018": {
+      "n": 2682,
+      "delta_auc": 0.0039,
+      "ci95": [
+        -0.0052,
+        0.0146
+      ],
+      "share_le0": 0.188
+    },
+    "GBM +REASON_LC9 | all 2018": {
+      "n": 2682,
+      "delta_auc": 0.0054,
+      "ci95": [
+        -0.0048,
+        0.0169
+      ],
+      "share_le0": 0.148
+    },
+    "GBM +REASON | 16+ days late at plan start": {
+      "n": 1739,
+      "delta_auc": 0.0012,
+      "ci95": [
+        -0.0108,
+        0.013
+      ],
+      "share_le0": 0.43
+    },
+    "GBM +REASON_LC9 | 16+ days late at plan start": {
+      "n": 1739,
+      "delta_auc": 0.0009,
+      "ci95": [
+        -0.0112,
+        0.0136
+      ],
+      "share_le0": 0.451
+    }
+  }
+}

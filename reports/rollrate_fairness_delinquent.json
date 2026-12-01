@@ -1,0 +1,573 @@
+{
+  "sensitive_reasons": [
+    "DIVORCE",
+    "FAMILY_DEATH",
+    "DISABILITY"
+  ],
+  "n_train": 4342,
+  "n_sensitive_train": 347,
+  "lift_vs_base": {
+    "TEST LR +REASON": {
+      "auc": 0.5947,
+      "delta_auc": 0.0142,
+      "ci95": [
+        0.0036,
+        0.025
+      ],
+      "share_le0": 0.005
+    },
+    "TEST LR +REASON_WITHHELD": {
+      "auc": 0.5948,
+      "delta_auc": 0.0143,
+      "ci95": [
+        0.0038,
+        0.0251
+      ],
+      "share_le0": 0.005
+    },
+    "TEST GBM +REASON": {
+      "auc": 0.5907,
+      "delta_auc": 0.014,
+      "ci95": [
+        0.0024,
+        0.0268
+      ],
+      "share_le0": 0.007
+    },
+    "TEST GBM +REASON_WITHHELD": {
+      "auc": 0.5912,
+      "delta_auc": 0.0146,
+      "ci95": [
+        0.0031,
+        0.0271
+      ],
+      "share_le0": 0.006
+    },
+    "STRESS LR +REASON": {
+      "auc": 0.6514,
+      "delta_auc": 0.0085,
+      "ci95": [
+        0.001,
+        0.0162
+      ],
+      "share_le0": 0.01
+    },
+    "STRESS LR +REASON_WITHHELD": {
+      "auc": 0.6516,
+      "delta_auc": 0.0087,
+      "ci95": [
+        0.0011,
+        0.0163
+      ],
+      "share_le0": 0.006
+    },
+    "STRESS GBM +REASON": {
+      "auc": 0.5776,
+      "delta_auc": 0.0487,
+      "ci95": [
+        0.0341,
+        0.0622
+      ],
+      "share_le0": 0.0
+    },
+    "STRESS GBM +REASON_WITHHELD": {
+      "auc": 0.5758,
+      "delta_auc": 0.0469,
+      "ci95": [
+        0.0325,
+        0.0599
+      ],
+      "share_le0": 0.0
+    }
+  },
+  "groups": {
+    "TEST LR": [
+      {
+        "group": "INCOME_CURTAILMENT",
+        "n": 569,
+        "bad_rate": 0.562,
+        "pred_base": 0.591,
+        "pred_reason": 0.594,
+        "pred_withheld": 0.593,
+        "shift_from_reason_pts": 0.3,
+        "calib_gap_reason_pts": 3.1,
+        "auc_base": 0.571,
+        "auc_reason": 0.567
+      },
+      {
+        "group": "REDUCED_HOURS",
+        "n": 289,
+        "bad_rate": 0.616,
+        "pred_base": 0.597,
+        "pred_reason": 0.597,
+        "pred_withheld": 0.597,
+        "shift_from_reason_pts": 0.1,
+        "calib_gap_reason_pts": -1.8,
+        "auc_base": 0.619,
+        "auc_reason": 0.622
+      },
+      {
+        "group": "EXCESSIVE_OBLIGATIONS",
+        "n": 875,
+        "bad_rate": 0.507,
+        "pred_base": 0.571,
+        "pred_reason": 0.51,
+        "pred_withheld": 0.51,
+        "shift_from_reason_pts": -6.1,
+        "calib_gap_reason_pts": 0.3,
+        "auc_base": 0.594,
+        "auc_reason": 0.593
+      },
+      {
+        "group": "MEDICAL",
+        "n": 533,
+        "bad_rate": 0.49,
+        "pred_base": 0.575,
+        "pred_reason": 0.555,
+        "pred_withheld": 0.554,
+        "shift_from_reason_pts": -2.1,
+        "calib_gap_reason_pts": 6.5,
+        "auc_base": 0.6,
+        "auc_reason": 0.598
+      },
+      {
+        "group": "UNEMPLOYMENT",
+        "n": 847,
+        "bad_rate": 0.642,
+        "pred_base": 0.595,
+        "pred_reason": 0.687,
+        "pred_withheld": 0.687,
+        "shift_from_reason_pts": 9.2,
+        "calib_gap_reason_pts": 4.5,
+        "auc_base": 0.559,
+        "auc_reason": 0.559
+      },
+      {
+        "group": "DISABILITY",
+        "n": 60,
+        "bad_rate": 0.617,
+        "pred_base": 0.596,
+        "pred_reason": 0.573,
+        "pred_withheld": 0.581,
+        "shift_from_reason_pts": -2.3,
+        "calib_gap_reason_pts": -4.4,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "FAMILY_DEATH",
+        "n": 88,
+        "bad_rate": 0.511,
+        "pred_base": 0.573,
+        "pred_reason": 0.561,
+        "pred_withheld": 0.56,
+        "shift_from_reason_pts": -1.2,
+        "calib_gap_reason_pts": 5.0,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "DIVORCE",
+        "n": 81,
+        "bad_rate": 0.617,
+        "pred_base": 0.583,
+        "pred_reason": 0.57,
+        "pred_withheld": 0.569,
+        "shift_from_reason_pts": -1.3,
+        "calib_gap_reason_pts": -4.8,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "SENSITIVE (all three)",
+        "n": 229,
+        "bad_rate": 0.576,
+        "pred_base": 0.582,
+        "pred_reason": 0.567,
+        "pred_withheld": 0.569,
+        "shift_from_reason_pts": -1.5,
+        "calib_gap_reason_pts": -0.9,
+        "auc_base": 0.475,
+        "auc_reason": 0.476
+      },
+      {
+        "group": "ALL",
+        "n": 3342,
+        "bad_rate": 0.562,
+        "pred_base": 0.584,
+        "pred_reason": 0.588,
+        "pred_withheld": 0.588,
+        "shift_from_reason_pts": 0.4,
+        "calib_gap_reason_pts": 2.5,
+        "auc_base": 0.581,
+        "auc_reason": 0.595
+      }
+    ],
+    "TEST GBM": [
+      {
+        "group": "INCOME_CURTAILMENT",
+        "n": 569,
+        "bad_rate": 0.562,
+        "pred_base": 0.596,
+        "pred_reason": 0.598,
+        "pred_withheld": 0.598,
+        "shift_from_reason_pts": 0.2,
+        "calib_gap_reason_pts": 3.6,
+        "auc_base": 0.581,
+        "auc_reason": 0.572
+      },
+      {
+        "group": "REDUCED_HOURS",
+        "n": 289,
+        "bad_rate": 0.616,
+        "pred_base": 0.594,
+        "pred_reason": 0.597,
+        "pred_withheld": 0.598,
+        "shift_from_reason_pts": 0.3,
+        "calib_gap_reason_pts": -1.8,
+        "auc_base": 0.599,
+        "auc_reason": 0.594
+      },
+      {
+        "group": "EXCESSIVE_OBLIGATIONS",
+        "n": 875,
+        "bad_rate": 0.507,
+        "pred_base": 0.576,
+        "pred_reason": 0.532,
+        "pred_withheld": 0.533,
+        "shift_from_reason_pts": -4.4,
+        "calib_gap_reason_pts": 2.4,
+        "auc_base": 0.593,
+        "auc_reason": 0.591
+      },
+      {
+        "group": "MEDICAL",
+        "n": 533,
+        "bad_rate": 0.49,
+        "pred_base": 0.582,
+        "pred_reason": 0.563,
+        "pred_withheld": 0.561,
+        "shift_from_reason_pts": -1.9,
+        "calib_gap_reason_pts": 7.3,
+        "auc_base": 0.587,
+        "auc_reason": 0.592
+      },
+      {
+        "group": "UNEMPLOYMENT",
+        "n": 847,
+        "bad_rate": 0.642,
+        "pred_base": 0.595,
+        "pred_reason": 0.663,
+        "pred_withheld": 0.663,
+        "shift_from_reason_pts": 6.9,
+        "calib_gap_reason_pts": 2.1,
+        "auc_base": 0.549,
+        "auc_reason": 0.551
+      },
+      {
+        "group": "DISABILITY",
+        "n": 60,
+        "bad_rate": 0.617,
+        "pred_base": 0.592,
+        "pred_reason": 0.571,
+        "pred_withheld": 0.576,
+        "shift_from_reason_pts": -2.1,
+        "calib_gap_reason_pts": -4.6,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "FAMILY_DEATH",
+        "n": 88,
+        "bad_rate": 0.511,
+        "pred_base": 0.579,
+        "pred_reason": 0.565,
+        "pred_withheld": 0.563,
+        "shift_from_reason_pts": -1.4,
+        "calib_gap_reason_pts": 5.4,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "DIVORCE",
+        "n": 81,
+        "bad_rate": 0.617,
+        "pred_base": 0.586,
+        "pred_reason": 0.575,
+        "pred_withheld": 0.573,
+        "shift_from_reason_pts": -1.1,
+        "calib_gap_reason_pts": -4.3,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "SENSITIVE (all three)",
+        "n": 229,
+        "bad_rate": 0.576,
+        "pred_base": 0.585,
+        "pred_reason": 0.57,
+        "pred_withheld": 0.57,
+        "shift_from_reason_pts": -1.5,
+        "calib_gap_reason_pts": -0.7,
+        "auc_base": 0.501,
+        "auc_reason": 0.491
+      },
+      {
+        "group": "ALL",
+        "n": 3342,
+        "bad_rate": 0.562,
+        "pred_base": 0.587,
+        "pred_reason": 0.59,
+        "pred_withheld": 0.59,
+        "shift_from_reason_pts": 0.2,
+        "calib_gap_reason_pts": 2.7,
+        "auc_base": 0.577,
+        "auc_reason": 0.591
+      }
+    ],
+    "STRESS LR": [
+      {
+        "group": "UNEMPLOYMENT",
+        "n": 762,
+        "bad_rate": 0.68,
+        "pred_base": 0.434,
+        "pred_reason": 0.533,
+        "pred_withheld": 0.528,
+        "shift_from_reason_pts": 9.8,
+        "calib_gap_reason_pts": -14.7,
+        "auc_base": 0.663,
+        "auc_reason": 0.662
+      },
+      {
+        "group": "FAMILY_DEATH",
+        "n": 80,
+        "bad_rate": 0.475,
+        "pred_base": 0.397,
+        "pred_reason": 0.392,
+        "pred_withheld": 0.387,
+        "shift_from_reason_pts": -0.5,
+        "calib_gap_reason_pts": -8.3,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "EXCESSIVE_OBLIGATIONS",
+        "n": 512,
+        "bad_rate": 0.578,
+        "pred_base": 0.406,
+        "pred_reason": 0.359,
+        "pred_withheld": 0.355,
+        "shift_from_reason_pts": -4.7,
+        "calib_gap_reason_pts": -22.0,
+        "auc_base": 0.636,
+        "auc_reason": 0.635
+      },
+      {
+        "group": "MEDICAL",
+        "n": 501,
+        "bad_rate": 0.557,
+        "pred_base": 0.408,
+        "pred_reason": 0.393,
+        "pred_withheld": 0.388,
+        "shift_from_reason_pts": -1.5,
+        "calib_gap_reason_pts": -16.4,
+        "auc_base": 0.615,
+        "auc_reason": 0.613
+      },
+      {
+        "group": "REDUCED_HOURS",
+        "n": 316,
+        "bad_rate": 0.601,
+        "pred_base": 0.423,
+        "pred_reason": 0.428,
+        "pred_withheld": 0.424,
+        "shift_from_reason_pts": 0.5,
+        "calib_gap_reason_pts": -17.3,
+        "auc_base": 0.634,
+        "auc_reason": 0.638
+      },
+      {
+        "group": "INCOME_CURTAILMENT",
+        "n": 429,
+        "bad_rate": 0.592,
+        "pred_base": 0.407,
+        "pred_reason": 0.415,
+        "pred_withheld": 0.411,
+        "shift_from_reason_pts": 0.8,
+        "calib_gap_reason_pts": -17.7,
+        "auc_base": 0.621,
+        "auc_reason": 0.616
+      },
+      {
+        "group": "DIVORCE",
+        "n": 76,
+        "bad_rate": 0.539,
+        "pred_base": 0.418,
+        "pred_reason": 0.411,
+        "pred_withheld": 0.407,
+        "shift_from_reason_pts": -0.7,
+        "calib_gap_reason_pts": -12.8,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "DISABILITY",
+        "n": 34,
+        "bad_rate": 0.559,
+        "pred_base": 0.401,
+        "pred_reason": 0.387,
+        "pred_withheld": 0.391,
+        "shift_from_reason_pts": -1.4,
+        "calib_gap_reason_pts": -17.2,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "SENSITIVE (all three)",
+        "n": 190,
+        "bad_rate": 0.516,
+        "pred_base": 0.406,
+        "pred_reason": 0.399,
+        "pred_withheld": 0.396,
+        "shift_from_reason_pts": -0.7,
+        "calib_gap_reason_pts": -11.7,
+        "auc_base": 0.69,
+        "auc_reason": 0.688
+      },
+      {
+        "group": "ALL",
+        "n": 2710,
+        "bad_rate": 0.603,
+        "pred_base": 0.416,
+        "pred_reason": 0.434,
+        "pred_withheld": 0.43,
+        "shift_from_reason_pts": 1.7,
+        "calib_gap_reason_pts": -17.0,
+        "auc_base": 0.643,
+        "auc_reason": 0.651
+      }
+    ],
+    "STRESS GBM": [
+      {
+        "group": "UNEMPLOYMENT",
+        "n": 762,
+        "bad_rate": 0.68,
+        "pred_base": 0.583,
+        "pred_reason": 0.655,
+        "pred_withheld": 0.655,
+        "shift_from_reason_pts": 7.3,
+        "calib_gap_reason_pts": -2.4,
+        "auc_base": 0.535,
+        "auc_reason": 0.554
+      },
+      {
+        "group": "FAMILY_DEATH",
+        "n": 80,
+        "bad_rate": 0.475,
+        "pred_base": 0.574,
+        "pred_reason": 0.567,
+        "pred_withheld": 0.565,
+        "shift_from_reason_pts": -0.7,
+        "calib_gap_reason_pts": 9.2,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "EXCESSIVE_OBLIGATIONS",
+        "n": 512,
+        "bad_rate": 0.578,
+        "pred_base": 0.573,
+        "pred_reason": 0.535,
+        "pred_withheld": 0.537,
+        "shift_from_reason_pts": -3.7,
+        "calib_gap_reason_pts": -4.3,
+        "auc_base": 0.545,
+        "auc_reason": 0.571
+      },
+      {
+        "group": "MEDICAL",
+        "n": 501,
+        "bad_rate": 0.557,
+        "pred_base": 0.575,
+        "pred_reason": 0.562,
+        "pred_withheld": 0.561,
+        "shift_from_reason_pts": -1.3,
+        "calib_gap_reason_pts": 0.6,
+        "auc_base": 0.486,
+        "auc_reason": 0.52
+      },
+      {
+        "group": "REDUCED_HOURS",
+        "n": 316,
+        "bad_rate": 0.601,
+        "pred_base": 0.59,
+        "pred_reason": 0.597,
+        "pred_withheld": 0.596,
+        "shift_from_reason_pts": 0.7,
+        "calib_gap_reason_pts": -0.4,
+        "auc_base": 0.531,
+        "auc_reason": 0.573
+      },
+      {
+        "group": "INCOME_CURTAILMENT",
+        "n": 429,
+        "bad_rate": 0.592,
+        "pred_base": 0.573,
+        "pred_reason": 0.584,
+        "pred_withheld": 0.582,
+        "shift_from_reason_pts": 1.1,
+        "calib_gap_reason_pts": -0.8,
+        "auc_base": 0.511,
+        "auc_reason": 0.543
+      },
+      {
+        "group": "DIVORCE",
+        "n": 76,
+        "bad_rate": 0.539,
+        "pred_base": 0.576,
+        "pred_reason": 0.569,
+        "pred_withheld": 0.567,
+        "shift_from_reason_pts": -0.7,
+        "calib_gap_reason_pts": 2.9,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "DISABILITY",
+        "n": 34,
+        "bad_rate": 0.559,
+        "pred_base": 0.582,
+        "pred_reason": 0.568,
+        "pred_withheld": 0.571,
+        "shift_from_reason_pts": -1.4,
+        "calib_gap_reason_pts": 0.9,
+        "auc_base": null,
+        "auc_reason": null
+      },
+      {
+        "group": "SENSITIVE (all three)",
+        "n": 190,
+        "bad_rate": 0.516,
+        "pred_base": 0.576,
+        "pred_reason": 0.568,
+        "pred_withheld": 0.567,
+        "shift_from_reason_pts": -0.8,
+        "calib_gap_reason_pts": 5.2,
+        "auc_base": 0.585,
+        "auc_reason": 0.604
+      },
+      {
+        "group": "ALL",
+        "n": 2710,
+        "bad_rate": 0.603,
+        "pred_base": 0.578,
+        "pred_reason": 0.591,
+        "pred_withheld": 0.59,
+        "shift_from_reason_pts": 1.3,
+        "calib_gap_reason_pts": -1.2,
+        "auc_base": 0.529,
+        "auc_reason": 0.578
+      }
+    ]
+  }
+}

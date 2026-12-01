@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words Before Default: hardship-aware collections triage</title>
+<meta name="description" content="An NLP project that reads borrower messages after a missed payment and recommends the most supportive, compliant next step. Built on public data with free tools.">
+<style>
+  :root {
+    --ink: #1B2A2F; --ink2: #5E6E73; --teal: #13756D; --deep: #0F3D3A; --mist: #EAF2F0; --pale: #A9CFC8;
+    --amber: #D9822B; --bg: #FFFFFF; --card: #F4F8F7; --line: #DCE6E3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #E6EEEC; --ink2: #A3B3B0; --teal: #5FBDB2; --bg: #0E1A1C; --card: #15262A; --line: #24383C; --mist: #15262A; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Calibri, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, "Times New Roman", serif; line-height: 1.2; }
+  a { color: var(--teal); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0F3D3A; color: #fff; padding: 72px 0 56px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 58px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 21px; color: #EAF2F0; max-width: 760px; margin: 0 0 28px; }
+  .hero .meta { color: #A9CFC8; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #D9822B; color: #1B2A2F; }
+  .btn.ghost { border: 1.5px solid #A9CFC8; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  nav.toc a:hover { color: var(--teal); }
+  section { padding: 56px 0 8px; }
+  section h2 { font-size: 32px; margin: 0 0 8px; }
+  .kicker { color: var(--teal); font-weight: 700; font-size: 14px; letter-spacing: .02em; margin: 0 0 6px; }
+  p.sub { color: var(--ink2); max-width: 780px; margin-top: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 24px 0; }
+  .card { background: var(--card); border-radius: 12px; padding: 22px; }
+  .card q { display: block; font-style: italic; margin-bottom: 14px; }
+  .card .tag { color: var(--teal); font-weight: 700; }
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; counter-reset: step; }
+  .flow div { background: var(--card); border-radius: 12px; padding: 16px; font-size: 15px; }
+  .flow b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .flow b::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 26px; height: 26px;
+                    margin-right: 8px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 46px; font-weight: 700; color: var(--teal); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+  th { text-align: left; background: #0F3D3A; color: #fff; padding: 10px 12px; font-weight: 600; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; }
+  figure { margin: 24px 0; }
+  figure img, video { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+  ul.tight li { margin-bottom: 6px; }
+  .note { background: var(--mist); border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+  footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Words Before Default</h1>
+    <p class="lead">After a missed payment, borrowers often explain what happened. This project reads that message and
+      helps a collections team respond the right way: supportive in a hardship, careful when the debt is disputed,
+      and inside the rules every time. A person approves every message.</p>
+    <div class="btns">
+      <a class="btn primary" href="#demo">Watch the 2-minute demo</a>
+      <a class="btn ghost" href="presentation/Words_Before_Default.pdf">Slides (PDF)</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/words-before-default">Code on GitHub</a>
+      <a class="btn ghost" href="https://huggingface.co/ShubhamOza/words-before-default-models">Models on Hugging Face</a>
+    </div>
+    <div class="meta">Shubham Oza and Harsh Joshi · Graduate NLP project (LLMs in Finance) · December 2026 ·
+      Built with free tools and public data only</div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#problem">Problem</a><a href="#system">System</a><a href="#evidence">Evidence</a>
+  <a href="#fairness">Fairness</a><a href="#triage">Triage</a><a href="#monitoring">Monitoring</a>
+  <a href="#demo">Demo</a><a href="#limits">Limits</a><a href="#run">Run it</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="problem">
+  <p class="kicker">The problem</p>
+  <h2>Same days past due, three different right answers</h2>
+  <p class="sub">All three borrowers are 15 days late and look identical in payment data. Only the message tells them apart.
+    (Synthetic examples.)</p>
+  <div class="grid3">
+    <div class="card"><q>I was laid off last month. I can pay half until I find work.</q>
+      <span class="tag">Can't pay now.</span> Hardship plan, fewer calls, help rather than pressure.</div>
+    <div class="card"><q>I paid this loan off in October. Stop calling my sister.</q>
+      <span class="tag">Contests the debt.</span> Pause, check the account, no third-party contact.</div>
+    <div class="card"><q>I'll pay on Friday when my check clears.</q>
+      <span class="tag">Timing, not trouble.</span> A reminder, or a due date that matches payday.</div>
+  </div>
+</section>
+
+<section id="system">
+  <p class="kicker">The system</p>
+  <h2>Read, decide, draft, check, and a person approves</h2>
+  <div class="flow">
+    <div><b>Mask</b>Names, phones and account numbers removed before any model sees the text.</div>
+    <div><b>Read</b>A small RoBERTa model extracts hardship, ability and intent to pay, disputes and distress.</div>
+    <div><b>Decide</b>A readable rule table. Text can only lower contact pressure, never raise it.</div>
+    <div><b>Draft</b>Template message. An optional LLM polish never sees the borrower's words.</div>
+    <div><b>Check</b>Contact and message guardrails based on Regulation F.</div>
+    <div><b>Approve</b>A named reviewer decides; every decision goes into a hash-chained log.</div>
+  </div>
+  <p class="sub">Runs on a laptop CPU in about 0.1 seconds per message, and is monitored for drift and calibration.</p>
+</section>
+
+<section id="evidence">
+  <p class="kicker">The evidence</p>
+  <h2>Each claim tested on held-out data, with confidence intervals</h2>
+  <table>
+    <tr><th>Question</th><th>Answer (95% bootstrap CI)</th></tr>
+    <tr><td>Does borrower text carry credit signal beyond financials?</td>
+      <td>Yes, small: +0.6 to +0.7 AUC points on 52,346 out-of-time LendingClub loans (CI above zero). A conceptual
+        replication of Netzer, Lemaire and Herzenstein (2019), "When Words Sweat". FinBERT sentiment added nothing:
+        tone is not risk.</td></tr>
+    <tr><td>Can a small model read hardship like a 14B LLM?</td>
+      <td>A RoBERTa student trained on Qwen2.5-14B labels matches it on hardship group (kappa 0.50 vs 0.48 against
+        reference labels on 200 held-out complaints), at about 0.12 s per message on a laptop instead of about 25 s on a GPU.</td></tr>
+    <tr><td>Does the stated hardship reason predict 12-month charge-off?</td>
+      <td><b>+1.4 AUC points</b> (+0.4 to +2.5) on 3,342 later loans, pre-registered design. Overall AUC is about 0.59
+        because public data has no payment history: the reason is an add-on, not a scorecard.</td></tr>
+    <tr><td>Does triage send the cases that need a person to one?</td>
+      <td><b>90%</b> (86 to 94%) pre-registered; 96% (93 to 99%) with a safety net added afterwards (optimistic).</td></tr>
+    <tr><td>Can text ever make collection harsher?</td>
+      <td><b>0 violations</b> of the supportive-only rule on 66,856 tested cases.</td></tr>
+  </table>
+  <div class="two">
+    <figure><img src="assets/rep_auc_lift.png" alt="AUC gain from adding text to a financial-only model, by text representation" loading="lazy">
+      <figcaption>Step 3: text adds a small, real signal; sentiment adds none.</figcaption></figure>
+    <figure><img src="assets/fig_lift.png" alt="AUC gain from the stated hardship reason with confidence intervals" loading="lazy">
+      <figcaption>Step 5: gain from the stated hardship reason, out of time.</figcaption></figure>
+  </div>
+</section>
+
+<section id="fairness">
+  <p class="kicker">Fairness</p>
+  <h2>Sensitive reasons stay out of any score</h2>
+  <p class="sub">Fair-lending rules (ECOA / Reg B) cover collections too. Divorce can reveal marital status; disability is
+    health information. With divorce, death in family and disability withheld, the gain was unchanged (+1.43 vs +1.42
+    AUC points). Our rule: a sensitive reason can unlock more support, never a worse score. Text is never used for
+    approval or pricing.</p>
+  <figure><img src="assets/fig_groups.png" alt="Observed and predicted bad rate by stated hardship reason" loading="lazy">
+    <figcaption>Observed vs predicted 12-month bad rate by stated reason (test loans).</figcaption></figure>
+</section>
+
+<section id="triage">
+  <p class="kicker">Treatment and guardrails</p>
+  <h2>Every contact and every message is checked</h2>
+  <div class="two">
+    <div>
+      <h3>Contact check</h3>
+      <ul class="tight"><li>Quiet hours, 8am to 9pm local time (all US zones if unknown)</li>
+        <li>7 call attempts in 7 days; 7 days after a conversation</li>
+        <li>Stop-contact, attorney, workplace and opt-out requests</li>
+        <li>Open dispute or fraud claim pauses collection; bankruptcy stay</li></ul>
+      <h3>Message check</h3>
+      <ul class="tight"><li>Threats of arrest or legal action; impersonation</li>
+        <li>Debt mentioned to third parties; amounts not on the account</li>
+        <li>Pressure on a borrower in hardship; sensitive reasons repeated back</li></ul>
+      <p>Held-out red-team drafts: 14 of 15 non-compliant drafts blocked, 0 of 5 compliant drafts blocked. The same author wrote
+        rules and tests, so an independent set comes next.</p>
+    </div>
+    <figure><img src="assets/contact.png" alt="Reviewer console blocking an eighth call attempt in seven days" loading="lazy">
+      <figcaption>An eighth call in seven days is blocked, with the rule cited.</figcaption></figure>
+  </div>
+  <div class="note">Regulation F (12 CFR 1006) binds third-party debt collectors. A creditor collecting its own debts in its
+    own name is generally outside it, so for an in-house team it is applied here as a policy standard. Not legal advice.</div>
+</section>
+
+<section id="monitoring">
+  <p class="kicker">Monitoring</p>
+  <h2>It caught a real shift that the standard drift score missed</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">11 of 12</div><div class="l">Quarters from 2021 flagged</div>
+      <div class="s">Hardship share outside its expected range (26% → about 18%)</div></div>
+    <div class="stat"><div class="n">0.09</div><div class="l">Highest PSI on the mix</div>
+      <div class="s">Never reached the 0.10 warning line</div></div>
+    <div class="stat"><div class="n">84-89%</div><div class="l">Agreement with the 14B model, every year</div>
+      <div class="s">The borrowers changed, not the model</div></div>
+  </div>
+  <div class="two">
+    <figure><img src="assets/fig_monitor_text.png" alt="Quarterly share of complaints read as hardship against its expected range" loading="lazy">
+      <figcaption>Backtest 2020-2023 against a 2018-2019 reference, thresholds fixed in advance.</figcaption></figure>
+    <figure><img src="assets/fig_monitor_calibration.png" alt="Calibration before and after recalibration in the COVID stress period" loading="lazy">
+      <figcaption>Risk side: predicted 43% vs observed 60% under COVID stress. Recalibration cut the error from 0.17 to
+        0.10. That is still above the 0.05 tolerance, so the rule escalates to a model review.</figcaption></figure>
+  </div>
+</section>
+
+<section id="demo">
+  <p class="kicker">Demo</p>
+  <h2>One click, offline, on a laptop</h2>
+  <video src="assets/demo.mp4" controls preload="metadata" poster="assets/console.png"></video>
+  <p class="sub">Captioned walkthrough: five synthetic messages, a reviewer approval, a blocked call, a blocked draft and the
+    monitoring tab. All messages are synthetic.</p>
+</section>
+
+<section id="limits">
+  <p class="kicker">Limits, stated up front</p>
+  <h2>What this does not show yet</h2>
+  <ul class="tight">
+    <li>CFPB complaints are not messages to a lender: a pilot on a lender's own inbound messages is needed before any workload or loss claim.</li>
+    <li>Public loan files have no payment history, so the size of the gain on a real book is unknown. It could be smaller or larger.</li>
+    <li>Reference labels come from one AI labeller, validated against a team member on 45 complaints (hardship kappa 0.69).</li>
+    <li>The same author wrote the guardrail rules and the red-team tests.</li>
+    <li>Recall-first safety flags send some routine messages to a person: on complaint-type text, 94.5% of cases go to a specialist.</li>
+  </ul>
+  <div class="note"><b>Next step: a 90-day pilot.</b> Month 1, shadow mode on real messages, with nobody acting on the output.
+    Month 2, one team assisted, with a person approving every message. Month 3, compare with a control group on cure rates,
+    complaints and contact compliance.</div>
+</section>
+
+<section id="run">
+  <p class="kicker">Run it</p>
+  <h2>Code, models and documents</h2>
+  <ul class="tight">
+    <li><a href="https://github.com/ShubhamOzza/words-before-default">GitHub repository</a>: code, tests, results, and every step with its numbers in the README.</li>
+    <li><a href="https://huggingface.co/ShubhamOza/words-before-default-models">Hugging Face release</a>: trained models, app, Docker package and model card.</li>
+    <li><a href="presentation/Words_Before_Default.pptx">Slides (PowerPoint)</a> and the <a href="presentation/Speaker_Script.docx">speaker script</a>.</li>
+  </ul>
+</section>
+
+</main>
+<footer><div class="wrap">Research prototype on public data (LendingClub loan files, CFPB complaint narratives). Not a product,
+  not legal advice. All borrower messages shown are synthetic.</div></footer>
+</body>
+</html>

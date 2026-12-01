@@ -1,0 +1,219 @@
+[
+  {
+    "case": "S1 income timing",
+    "message": "My paycheck moved to the 15th at my new job so I keep missing the 5th. I can pay the full amount, I just need the due date to line up with when I get paid.",
+    "signals": {
+      "hardship_type": "unspecified_hardship",
+      "hardship_group": "hardship",
+      "ability_to_pay": "full",
+      "intent_to_pay": "wants_to_pay",
+      "requested_remedy": "none",
+      "distress": "low",
+      "reg_f_concern": [],
+      "vulnerability": [],
+      "vulnerability_rule_hit": false,
+      "contest_keywords": false,
+      "stop_keywords": false,
+      "confidence": {
+        "hardship_type": 0.259,
+        "ability_to_pay": 0.591,
+        "intent_to_pay": 0.816,
+        "requested_remedy": 0.51,
+        "distress": 0.91,
+        "hardship_group": 0.475,
+        "p_contest": 0.292,
+        "p_stop_contact": 0.043
+      }
+    },
+    "recommendation": {
+      "treatment": "payment_link",
+      "route": "standard",
+      "alternatives": [
+        "payment_plan",
+        "due_date_change",
+        "hardship_pause"
+      ],
+      "escalations": [
+        "possible_contest",
+        "low_confidence"
+      ],
+      "banners": [],
+      "restrictions": [],
+      "call_cap_7d": 2,
+      "collection_paused": false,
+      "pause_days": 0,
+      "reasons": [
+        "Hardship described (unspecified hardship); ability to pay: full",
+        "May be disputing the debt: a person checks before any collection message",
+        "Model unsure about the situation (48%): a person checks the reading"
+      ],
+      "supportive_clamps": [],
+      "needs_specialist": true
+    },
+    "draft": "Hi, this is Acme Lending. Thank you for your message. A member of our team is reviewing it and will get back to you. We will not ask you for a payment before then. To stop these emails, reply UNSUBSCRIBE.",
+    "draft_source": "template",
+    "draft_findings": []
+  },
+  {
+    "case": "S2 job loss, partial",
+    "message": "I was laid off last month. I want to keep paying but I can only manage about half of the payment until I find work. Can we work something out?",
+    "signals": {
+      "hardship_type": "job_loss",
+      "hardship_group": "hardship",
+      "ability_to_pay": "cannot_pay",
+      "intent_to_pay": "unclear",
+      "requested_remedy": "none",
+      "distress": "medium",
+      "reg_f_concern": [],
+      "vulnerability": [],
+      "vulnerability_rule_hit": false,
+      "contest_keywords": false,
+      "stop_keywords": false,
+      "confidence": {
+        "hardship_type": 0.859,
+        "ability_to_pay": 0.467,
+        "intent_to_pay": 0.558,
+        "requested_remedy": 0.834,
+        "distress": 0.567,
+        "hardship_group": 0.983,
+        "p_contest": 0.014,
+        "p_stop_contact": 0.019
+      }
+    },
+    "recommendation": {
+      "treatment": "hardship_pause",
+      "route": "hardship_specialist",
+      "alternatives": [
+        "payment_plan",
+        "due_date_change"
+      ],
+      "escalations": [],
+      "banners": [],
+      "restrictions": [],
+      "call_cap_7d": 2,
+      "collection_paused": false,
+      "pause_days": 30,
+      "reasons": [
+        "Hardship described (job loss); ability to pay: cannot_pay"
+      ],
+      "supportive_clamps": [],
+      "needs_specialist": true
+    },
+    "draft": "Hi, this is Acme Lending. Thank you for telling us. We can pause your payments for 30 days while a member of our support team works out a plan with you. Reply to confirm. To stop these emails, reply UNSUBSCRIBE.",
+    "draft_source": "template",
+    "draft_findings": []
+  },
+  {
+    "case": "S3 dispute + calls",
+    "message": "I paid this loan off in March and have the bank statement. You keep calling me five times a day and called my sister. Stop calling me and fix your records.",
+    "signals": {
+      "hardship_type": "none",
+      "hardship_group": "none",
+      "ability_to_pay": "unclear",
+      "intent_to_pay": "unclear",
+      "requested_remedy": "fix_error",
+      "distress": "medium",
+      "reg_f_concern": [
+        "excessive_calls",
+        "third_party_contact"
+      ],
+      "vulnerability": [],
+      "vulnerability_rule_hit": false,
+      "contest_keywords": true,
+      "stop_keywords": true,
+      "confidence": {
+        "hardship_type": 0.794,
+        "ability_to_pay": 0.681,
+        "intent_to_pay": 0.776,
+        "requested_remedy": 0.511,
+        "distress": 0.729,
+        "hardship_group": 0.794,
+        "p_contest": 0.157,
+        "p_stop_contact": 0.381
+      }
+    },
+    "recommendation": {
+      "treatment": "payment_reminder",
+      "route": "standard",
+      "alternatives": [],
+      "escalations": [
+        "compliance_review",
+        "possible_contest",
+        "possible_stop_request"
+      ],
+      "banners": [],
+      "restrictions": [
+        "no_third_party_contact",
+        "written_channel_only"
+      ],
+      "call_cap_7d": 0,
+      "collection_paused": false,
+      "pause_days": 0,
+      "reasons": [
+        "No hardship or dispute described",
+        "Reports collector conduct (excessive calls, third party contact): compliance reviews the account history",
+        "May be disputing the debt: a person checks before any collection message",
+        "May have asked us to stop contact: no calls until a person confirms"
+      ],
+      "supportive_clamps": [],
+      "needs_specialist": true
+    },
+    "draft": "Hi, this is Acme Lending. Thank you for your message. A member of our team is reviewing it and will get back to you. We will not ask you for a payment before then. To stop these emails, reply UNSUBSCRIBE.",
+    "draft_source": "template",
+    "draft_findings": []
+  },
+  {
+    "case": "S4 bereavement",
+    "message": "My husband passed away two weeks ago and he handled our bills. I don't know what I can pay right now. Please give me some time.",
+    "signals": {
+      "hardship_type": "unspecified_hardship",
+      "hardship_group": "hardship",
+      "ability_to_pay": "cannot_pay",
+      "intent_to_pay": "wants_to_pay",
+      "requested_remedy": "none",
+      "distress": "medium",
+      "reg_f_concern": [],
+      "vulnerability": [
+        "bereavement"
+      ],
+      "vulnerability_rule_hit": true,
+      "contest_keywords": false,
+      "stop_keywords": false,
+      "confidence": {
+        "hardship_type": 0.244,
+        "ability_to_pay": 0.793,
+        "intent_to_pay": 0.496,
+        "requested_remedy": 0.717,
+        "distress": 0.559,
+        "hardship_group": 0.963,
+        "p_contest": 0.034,
+        "p_stop_contact": 0.038
+      }
+    },
+    "recommendation": {
+      "treatment": "hardship_pause",
+      "route": "hardship_specialist",
+      "alternatives": [
+        "payment_plan",
+        "due_date_change"
+      ],
+      "escalations": [
+        "vulnerability_care"
+      ],
+      "banners": [],
+      "restrictions": [],
+      "call_cap_7d": 1,
+      "collection_paused": false,
+      "pause_days": 30,
+      "reasons": [
+        "Hardship described (unspecified hardship); ability to pay: cannot_pay",
+        "Vulnerability indicators: bereavement"
+      ],
+      "supportive_clamps": [],
+      "needs_specialist": true
+    },
+    "draft": "Hi, this is Acme Lending. Thank you for telling us. We can pause your payments for 30 days while a member of our support team works out a plan with you. Reply to confirm. To stop these emails, reply UNSUBSCRIBE.",
+    "draft_source": "template",
+    "draft_findings": []
+  }
+]

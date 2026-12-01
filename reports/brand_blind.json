@@ -1,0 +1,30 @@
+{
+  "brand_like_words": 146,
+  "rule": ">= 80% of >= 3 uses in one company's complaints",
+  "files": {
+    "hardship_student.joblib": {
+      "vocab_before": 50000,
+      "features_removed": 685,
+      "gold_predictions_changed": {
+        "hardship_group": 0,
+        "hardship_type": 1,
+        "ability_to_pay": 1,
+        "intent_to_pay": 0,
+        "requested_remedy": 4,
+        "distress": 2,
+        "rf_excessive_calls": 0,
+        "rf_threats_or_harassment": 0,
+        "rf_third_party_contact": 0,
+        "rf_contact_at_work_or_inconvenient_time": 0,
+        "rf_debt_not_validated": 0
+      }
+    },
+    "vulnerability.joblib": {
+      "vocab_before": 50000,
+      "features_removed": 685,
+      "gold_predictions_changed": {
+        "vulnerability": 5
+      }
+    }
+  }
+}

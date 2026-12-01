@@ -1,0 +1,727 @@
+{
+ "kappa": {
+  "hardship_group": {
+   "teacher": 0.479,
+   "roberta": 0.495
+  },
+  "hardship_type": {
+   "teacher": 0.475,
+   "roberta": 0.489
+  },
+  "ability_to_pay": {
+   "teacher": 0.556,
+   "roberta": 0.451
+  },
+  "intent_to_pay": {
+   "teacher": 0.61,
+   "roberta": 0.536
+  },
+  "distress": {
+   "teacher": 0.515,
+   "roberta": 0.472
+  },
+  "requested_remedy": {
+   "teacher": 0.533,
+   "roberta": 0.358
+  }
+ },
+ "replication_lift": {
+  "LR-text vs LR-fin": {
+   "delta_auc": 0.0015863777930297251,
+   "ci95": [
+    -0.0017242493324600287,
+    0.004942501988948032
+   ],
+   "share_boot_le0": 0.157
+  },
+  "GBM-text vs GBM-fin": {
+   "delta_auc": 0.0062041474549309195,
+   "ci95": [
+    0.0035600738422720186,
+    0.008936969392302554
+   ],
+   "share_boot_le0": 0.0
+  }
+ },
+ "replication_minilm": {
+  "MiniLM-L6 (CPU)": {
+   "delta_auc": 0.00485330232678749,
+   "ci95": [
+    0.0028592316530817287,
+    0.007067817675227896
+   ],
+   "share_boot_le0": 0.0
+  }
+ },
+ "replication_raw": {
+  "FinBERT": {
+   "delta_auc": 0.0032472124967938276,
+   "ci95": [
+    0.0011418928193024896,
+    0.00546696650203103
+   ],
+   "share_boot_le0": 0.002
+  },
+  "BGE-base": {
+   "delta_auc": 0.006743475492237971,
+   "ci95": [
+    0.004675855192117356,
+    0.009012044830043092
+   ],
+   "share_boot_le0": 0.0
+  },
+  "FinBERT-sentiment": {
+   "delta_auc": 0.00023404440903695978,
+   "ci95": [
+    -0.0011243861637246083,
+    0.0016027829457677023
+   ],
+   "share_boot_le0": 0.371
+  }
+ },
+ "rollrate": {
+  "n_train": 4342,
+  "n_test": 3342,
+  "n_stress": 2710,
+  "bad_test": 0.5622,
+  "lr_base": 0.5805,
+  "lr_reason": 0.5947,
+  "gbm_base": 0.5766,
+  "gbm_reason": 0.5907,
+  "lift": {
+   "LR +REASON | TEST": {
+    "n": 3342,
+    "delta_auc": 0.0142,
+    "ci95": [
+     0.0036,
+     0.025
+    ],
+    "share_le0": 0.005
+   },
+   "LR +REASON_LC9 | TEST": {
+    "n": 3342,
+    "delta_auc": 0.0149,
+    "ci95": [
+     0.0037,
+     0.0262
+    ],
+    "share_le0": 0.005
+   },
+   "GBM +REASON | TEST": {
+    "n": 3342,
+    "delta_auc": 0.014,
+    "ci95": [
+     0.0024,
+     0.0268
+    ],
+    "share_le0": 0.007
+   },
+   "GBM +REASON_LC9 | TEST": {
+    "n": 3342,
+    "delta_auc": 0.0114,
+    "ci95": [
+     -0.0003,
+     0.0233
+    ],
+    "share_le0": 0.028
+   },
+   "LR +REASON | STRESS": {
+    "n": 2710,
+    "delta_auc": 0.0085,
+    "ci95": [
+     0.001,
+     0.0162
+    ],
+    "share_le0": 0.01
+   },
+   "LR +REASON_LC9 | STRESS": {
+    "n": 2710,
+    "delta_auc": 0.0061,
+    "ci95": [
+     -0.0019,
+     0.0146
+    ],
+    "share_le0": 0.067
+   },
+   "GBM +REASON | STRESS": {
+    "n": 2710,
+    "delta_auc": 0.0487,
+    "ci95": [
+     0.0341,
+     0.0622
+    ],
+    "share_le0": 0.0
+   },
+   "GBM +REASON_LC9 | STRESS": {
+    "n": 2710,
+    "delta_auc": 0.0349,
+    "ci95": [
+     0.021,
+     0.0479
+    ],
+    "share_le0": 0.0
+   }
+  }
+ },
+ "fairness": {
+  "lift": {
+   "TEST LR +REASON": {
+    "auc": 0.5947,
+    "delta_auc": 0.0142,
+    "ci95": [
+     0.0036,
+     0.025
+    ],
+    "share_le0": 0.005
+   },
+   "TEST LR +REASON_WITHHELD": {
+    "auc": 0.5948,
+    "delta_auc": 0.0143,
+    "ci95": [
+     0.0038,
+     0.0251
+    ],
+    "share_le0": 0.005
+   },
+   "TEST GBM +REASON": {
+    "auc": 0.5907,
+    "delta_auc": 0.014,
+    "ci95": [
+     0.0024,
+     0.0268
+    ],
+    "share_le0": 0.007
+   },
+   "TEST GBM +REASON_WITHHELD": {
+    "auc": 0.5912,
+    "delta_auc": 0.0146,
+    "ci95": [
+     0.0031,
+     0.0271
+    ],
+    "share_le0": 0.006
+   },
+   "STRESS LR +REASON": {
+    "auc": 0.6514,
+    "delta_auc": 0.0085,
+    "ci95": [
+     0.001,
+     0.0162
+    ],
+    "share_le0": 0.01
+   },
+   "STRESS LR +REASON_WITHHELD": {
+    "auc": 0.6516,
+    "delta_auc": 0.0087,
+    "ci95": [
+     0.0011,
+     0.0163
+    ],
+    "share_le0": 0.006
+   },
+   "STRESS GBM +REASON": {
+    "auc": 0.5776,
+    "delta_auc": 0.0487,
+    "ci95": [
+     0.0341,
+     0.0622
+    ],
+    "share_le0": 0.0
+   },
+   "STRESS GBM +REASON_WITHHELD": {
+    "auc": 0.5758,
+    "delta_auc": 0.0469,
+    "ci95": [
+     0.0325,
+     0.0599
+    ],
+    "share_le0": 0.0
+   }
+  },
+  "groups": [
+   {
+    "group": "INCOME_CURTAILMENT",
+    "n": 569,
+    "bad_rate": 0.562,
+    "pred_base": 0.591,
+    "pred_reason": 0.594,
+    "pred_withheld": 0.593,
+    "shift_from_reason_pts": 0.3,
+    "calib_gap_reason_pts": 3.1,
+    "auc_base": 0.571,
+    "auc_reason": 0.567
+   },
+   {
+    "group": "REDUCED_HOURS",
+    "n": 289,
+    "bad_rate": 0.616,
+    "pred_base": 0.597,
+    "pred_reason": 0.597,
+    "pred_withheld": 0.597,
+    "shift_from_reason_pts": 0.1,
+    "calib_gap_reason_pts": -1.8,
+    "auc_base": 0.619,
+    "auc_reason": 0.622
+   },
+   {
+    "group": "EXCESSIVE_OBLIGATIONS",
+    "n": 875,
+    "bad_rate": 0.507,
+    "pred_base": 0.571,
+    "pred_reason": 0.51,
+    "pred_withheld": 0.51,
+    "shift_from_reason_pts": -6.1,
+    "calib_gap_reason_pts": 0.3,
+    "auc_base": 0.594,
+    "auc_reason": 0.593
+   },
+   {
+    "group": "MEDICAL",
+    "n": 533,
+    "bad_rate": 0.49,
+    "pred_base": 0.575,
+    "pred_reason": 0.555,
+    "pred_withheld": 0.554,
+    "shift_from_reason_pts": -2.1,
+    "calib_gap_reason_pts": 6.5,
+    "auc_base": 0.6,
+    "auc_reason": 0.598
+   },
+   {
+    "group": "UNEMPLOYMENT",
+    "n": 847,
+    "bad_rate": 0.642,
+    "pred_base": 0.595,
+    "pred_reason": 0.687,
+    "pred_withheld": 0.687,
+    "shift_from_reason_pts": 9.2,
+    "calib_gap_reason_pts": 4.5,
+    "auc_base": 0.559,
+    "auc_reason": 0.559
+   },
+   {
+    "group": "DISABILITY",
+    "n": 60,
+    "bad_rate": 0.617,
+    "pred_base": 0.596,
+    "pred_reason": 0.573,
+    "pred_withheld": 0.581,
+    "shift_from_reason_pts": -2.3,
+    "calib_gap_reason_pts": -4.4,
+    "auc_base": null,
+    "auc_reason": null
+   },
+   {
+    "group": "FAMILY_DEATH",
+    "n": 88,
+    "bad_rate": 0.511,
+    "pred_base": 0.573,
+    "pred_reason": 0.561,
+    "pred_withheld": 0.56,
+    "shift_from_reason_pts": -1.2,
+    "calib_gap_reason_pts": 5.0,
+    "auc_base": null,
+    "auc_reason": null
+   },
+   {
+    "group": "DIVORCE",
+    "n": 81,
+    "bad_rate": 0.617,
+    "pred_base": 0.583,
+    "pred_reason": 0.57,
+    "pred_withheld": 0.569,
+    "shift_from_reason_pts": -1.3,
+    "calib_gap_reason_pts": -4.8,
+    "auc_base": null,
+    "auc_reason": null
+   },
+   {
+    "group": "SENSITIVE (all three)",
+    "n": 229,
+    "bad_rate": 0.576,
+    "pred_base": 0.582,
+    "pred_reason": 0.567,
+    "pred_withheld": 0.569,
+    "shift_from_reason_pts": -1.5,
+    "calib_gap_reason_pts": -0.9,
+    "auc_base": 0.475,
+    "auc_reason": 0.476
+   },
+   {
+    "group": "ALL",
+    "n": 3342,
+    "bad_rate": 0.562,
+    "pred_base": 0.584,
+    "pred_reason": 0.588,
+    "pred_withheld": 0.588,
+    "shift_from_reason_pts": 0.4,
+    "calib_gap_reason_pts": 2.5,
+    "auc_base": 0.581,
+    "auc_reason": 0.595
+   }
+  ]
+ },
+ "treatment_v1_keys": [
+  "n_gold",
+  "account",
+  "student_vs_reference",
+  "teacher_vs_reference",
+  "supportive_clamps",
+  "low_confidence_share",
+  "route_mix",
+  "treatment_mix_student",
+  "drafts_failing_guardrail",
+  "vulnerability",
+  "message_guardrail_redteam"
+ ],
+ "treatment_v2_keys": [
+  "n_gold",
+  "account",
+  "student_vs_reference",
+  "teacher_vs_reference",
+  "supportive_clamps",
+  "low_confidence_share",
+  "route_mix",
+  "treatment_mix_student",
+  "drafts_failing_guardrail",
+  "vulnerability",
+  "message_guardrail_redteam",
+  "escalation_counts_student"
+ ],
+ "cfpb_hardship_share": {
+  "2015": 0.2583,
+  "2016": 0.2473,
+  "2017": 0.2626,
+  "2018": 0.2579,
+  "2019": 0.2645,
+  "2020": 0.2674,
+  "2021": 0.181,
+  "2022": 0.181,
+  "2023": 0.1996
+ },
+ "cfpb_contest_share": {
+  "2015": 0.4011,
+  "2016": 0.4664,
+  "2017": 0.4463,
+  "2018": 0.451,
+  "2019": 0.4508,
+  "2020": 0.4878,
+  "2021": 0.5519,
+  "2022": 0.5726,
+  "2023": 0.569
+ },
+ "monitor_quarters": [
+  {
+   "q": "2020Q1",
+   "share": 0.2352,
+   "lo": 0.2139,
+   "hi": 0.3084,
+   "alert": false,
+   "psi": 0.0059
+  },
+  {
+   "q": "2020Q2",
+   "share": 0.306,
+   "lo": 0.2144,
+   "hi": 0.3079,
+   "alert": false,
+   "psi": 0.0254
+  },
+  {
+   "q": "2020Q3",
+   "share": 0.2687,
+   "lo": 0.2126,
+   "hi": 0.3097,
+   "alert": false,
+   "psi": 0.0131
+  },
+  {
+   "q": "2020Q4",
+   "share": 0.2566,
+   "lo": 0.2076,
+   "hi": 0.3148,
+   "alert": false,
+   "psi": 0.0146
+  },
+  {
+   "q": "2021Q1",
+   "share": 0.2021,
+   "lo": 0.2139,
+   "hi": 0.3085,
+   "alert": true,
+   "psi": 0.0349
+  },
+  {
+   "q": "2021Q2",
+   "share": 0.1696,
+   "lo": 0.2126,
+   "hi": 0.3097,
+   "alert": true,
+   "psi": 0.0637
+  },
+  {
+   "q": "2021Q3",
+   "share": 0.1685,
+   "lo": 0.2128,
+   "hi": 0.3096,
+   "alert": true,
+   "psi": 0.0599
+  },
+  {
+   "q": "2021Q4",
+   "share": 0.1828,
+   "lo": 0.2139,
+   "hi": 0.3085,
+   "alert": true,
+   "psi": 0.055
+  },
+  {
+   "q": "2022Q1",
+   "share": 0.1669,
+   "lo": 0.2172,
+   "hi": 0.3051,
+   "alert": true,
+   "psi": 0.0707
+  },
+  {
+   "q": "2022Q2",
+   "share": 0.1591,
+   "lo": 0.2151,
+   "hi": 0.3073,
+   "alert": true,
+   "psi": 0.094
+  },
+  {
+   "q": "2022Q3",
+   "share": 0.1896,
+   "lo": 0.2188,
+   "hi": 0.3036,
+   "alert": true,
+   "psi": 0.0577
+  },
+  {
+   "q": "2022Q4",
+   "share": 0.2058,
+   "lo": 0.2171,
+   "hi": 0.3053,
+   "alert": true,
+   "psi": 0.0533
+  },
+  {
+   "q": "2023Q1",
+   "share": 0.1798,
+   "lo": 0.2226,
+   "hi": 0.2997,
+   "alert": true,
+   "psi": 0.0734
+  },
+  {
+   "q": "2023Q2",
+   "share": 0.2147,
+   "lo": 0.2218,
+   "hi": 0.3006,
+   "alert": true,
+   "psi": 0.0464
+  },
+  {
+   "q": "2023Q3",
+   "share": 0.1863,
+   "lo": 0.2219,
+   "hi": 0.3004,
+   "alert": true,
+   "psi": 0.067
+  },
+  {
+   "q": "2023Q4",
+   "share": 0.221,
+   "lo": 0.2193,
+   "hi": 0.303,
+   "alert": false,
+   "psi": 0.0453
+  }
+ ],
+ "monitor_ref_share": 0.2612,
+ "monitor_audit": {
+  "2015": {
+   "mean": 0.88,
+   "size": 324
+  },
+  "2016": {
+   "mean": 0.851,
+   "size": 475
+  },
+  "2017": {
+   "mean": 0.837,
+   "size": 423
+  },
+  "2018": {
+   "mean": 0.859,
+   "size": 434
+  },
+  "2019": {
+   "mean": 0.887,
+   "size": 460
+  },
+  "2020": {
+   "mean": 0.837,
+   "size": 380
+  },
+  "2021": {
+   "mean": 0.862,
+   "size": 427
+  },
+  "2022": {
+   "mean": 0.873,
+   "size": 473
+  },
+  "2023": {
+   "mean": 0.862,
+   "size": 587
+  }
+ },
+ "risk": {
+  "test": {
+   "n": 3342,
+   "observed_bad": 0.5622,
+   "mean_predicted": 0.5877,
+   "gap": 0.0255,
+   "ece": 0.0424,
+   "auc": 0.5947,
+   "score_psi": 0.0101,
+   "score_psi_status": "stable",
+   "top_feature_psi": {
+    "application_type": 0.1483,
+    "status_at_start": 0.0869,
+    "dpd_at_start": 0.054,
+    "months_on_book": 0.0367,
+    "int_rate": 0.0325
+   },
+   "n_features_watch_or_act": 1,
+   "recalibrate": false,
+   "review": false
+  },
+  "stress": {
+   "n": 2710,
+   "observed_bad": 0.6033,
+   "mean_predicted": 0.4336,
+   "gap": -0.1697,
+   "ece": 0.1697,
+   "auc": 0.6514,
+   "score_psi": 1.0656,
+   "score_psi_status": "act",
+   "top_feature_psi": {
+    "status_at_start": 6.468,
+    "plan_pay_to_instalment": 2.0881,
+    "last_pay_to_instalment": 0.6789,
+    "balance_frac": 0.4517,
+    "application_type": 0.2715
+   },
+   "n_features_watch_or_act": 8,
+   "recalibrate": true,
+   "review": false
+  }
+ },
+ "recal": {
+  "fit_on": "STRESS plans starting before 2019-07-01 (n=719)",
+  "evaluated_on": "STRESS plans from 2019-07-01 (n=1991)",
+  "before": {
+   "ece": 0.1691,
+   "gap": -0.1691,
+   "auc": 0.6065
+  },
+  "after": {
+   "ece": 0.0968,
+   "gap": 0.0017,
+   "auc": 0.6065
+  },
+  "curve_before": [
+   [
+    0.1393,
+    0.37
+   ],
+   [
+    0.2381,
+    0.5427
+   ],
+   [
+    0.2876,
+    0.5678
+   ],
+   [
+    0.331,
+    0.5729
+   ],
+   [
+    0.3741,
+    0.5628
+   ],
+   [
+    0.4178,
+    0.5025
+   ],
+   [
+    0.4709,
+    0.5879
+   ],
+   [
+    0.5276,
+    0.5678
+   ],
+   [
+    0.595,
+    0.6935
+   ],
+   [
+    0.7053,
+    0.809
+   ]
+  ],
+  "curve_after": [
+   [
+    0.2275,
+    0.37
+   ],
+   [
+    0.3844,
+    0.5427
+   ],
+   [
+    0.4547,
+    0.5678
+   ],
+   [
+    0.512,
+    0.5729
+   ],
+   [
+    0.5649,
+    0.5628
+   ],
+   [
+    0.6148,
+    0.5025
+   ],
+   [
+    0.6704,
+    0.5879
+   ],
+   [
+    0.7244,
+    0.5678
+   ],
+   [
+    0.7816,
+    0.6935
+   ],
+   [
+    0.8599,
+    0.809
+   ]
+  ],
+  "ece_ci_after_minus_before": [
+   -0.0993,
+   -0.0414
+  ],
+  "escalate_to_review": true
+ }
+}

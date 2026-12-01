@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "teacher": "Qwen/Qwen2.5-14B-Instruct",
+    "prompt_version": "v3",
+    "prompt_sha": "710fb41579",
+    "n_train": 3799,
+    "n_test": 200,
+    "reference": "Claude reference labels, validated vs human on 45 (hardship kappa 0.69)",
+    "created": "2026-12-01T16:14:25+00:00"
+  },
+  "hardship_group": {
+    "chosen": "ensemble",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.532,
+      "emb": 0.51,
+      "ensemble": 0.556
+    },
+    "student_vs_ref": {
+      "acc": 0.675,
+      "kappa": 0.468,
+      "kappa_ci95": [
+        0.361,
+        0.565
+      ],
+      "macro_f1": 0.641
+    },
+    "teacher_vs_ref": {
+      "acc": 0.67,
+      "kappa": 0.479,
+      "kappa_ci95": [
+        0.382,
+        0.564
+      ],
+      "macro_f1": 0.647
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.12,
+      0.084
+    ],
+    "student_vs_teacher": {
+      "acc": 0.675,
+      "kappa": 0.503
+    },
+    "majority_baseline_acc": 0.64,
+    "by_confidence": {
+      "top_100pct": 0.675,
+      "top_80pct": 0.725,
+      "top_60pct": 0.783
+    }
+  },
+  "hardship_type": {
+    "chosen": "tfidf",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.483,
+      "emb": 0.445,
+      "ensemble": 0.473
+    },
+    "student_vs_ref": {
+      "acc": 0.515,
+      "kappa": 0.412,
+      "kappa_ci95": [
+        0.33,
+        0.49
+      ],
+      "macro_f1": 0.338
+    },
+    "teacher_vs_ref": {
+      "acc": 0.555,
+      "kappa": 0.475,
+      "kappa_ci95": [
+        0.401,
+        0.552
+      ],
+      "macro_f1": 0.532
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.151,
+      0.021
+    ],
+    "student_vs_teacher": {
+      "acc": 0.55,
+      "kappa": 0.452
+    },
+    "majority_baseline_acc": 0.19
+  },
+  "ability_to_pay": {
+    "chosen": "tfidf",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.411,
+      "emb": 0.314,
+      "ensemble": 0.363
+    },
+    "student_vs_ref": {
+      "acc": 0.755,
+      "kappa": 0.44,
+      "kappa_ci95": [
+        0.337,
+        0.551
+      ],
+      "macro_f1": 0.481
+    },
+    "teacher_vs_ref": {
+      "acc": 0.835,
+      "kappa": 0.556,
+      "kappa_ci95": [
+        0.425,
+        0.665
+      ],
+      "macro_f1": 0.609
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.245,
+      0.014
+    ],
+    "student_vs_teacher": {
+      "acc": 0.75,
+      "kappa": 0.404
+    },
+    "majority_baseline_acc": 0.77
+  },
+  "intent_to_pay": {
+    "chosen": "ensemble",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.493,
+      "emb": 0.432,
+      "ensemble": 0.496
+    },
+    "student_vs_ref": {
+      "acc": 0.66,
+      "kappa": 0.446,
+      "kappa_ci95": [
+        0.339,
+        0.553
+      ],
+      "macro_f1": 0.642
+    },
+    "teacher_vs_ref": {
+      "acc": 0.755,
+      "kappa": 0.61,
+      "kappa_ci95": [
+        0.509,
+        0.692
+      ],
+      "macro_f1": 0.75
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.271,
+      -0.049
+    ],
+    "student_vs_teacher": {
+      "acc": 0.74,
+      "kappa": 0.544
+    },
+    "majority_baseline_acc": 0.455
+  },
+  "requested_remedy": {
+    "chosen": "tfidf",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.468,
+      "emb": 0.411,
+      "ensemble": 0.462
+    },
+    "student_vs_ref": {
+      "acc": 0.585,
+      "kappa": 0.474,
+      "kappa_ci95": [
+        0.394,
+        0.559
+      ],
+      "macro_f1": 0.466
+    },
+    "teacher_vs_ref": {
+      "acc": 0.63,
+      "kappa": 0.533,
+      "kappa_ci95": [
+        0.454,
+        0.619
+      ],
+      "macro_f1": 0.602
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.168,
+      0.056
+    ],
+    "student_vs_teacher": {
+      "acc": 0.55,
+      "kappa": 0.403
+    },
+    "majority_baseline_acc": 0.3
+  },
+  "distress": {
+    "chosen": "ensemble",
+    "cv_kappa_vs_teacher": {
+      "tfidf": 0.466,
+      "emb": 0.506,
+      "ensemble": 0.524
+    },
+    "student_vs_ref": {
+      "acc": 0.58,
+      "kappa": 0.383,
+      "kappa_ci95": [
+        0.288,
+        0.482
+      ],
+      "macro_f1": 0.569
+    },
+    "teacher_vs_ref": {
+      "acc": 0.665,
+      "kappa": 0.515,
+      "kappa_ci95": [
+        0.432,
+        0.605
+      ],
+      "macro_f1": 0.663
+    },
+    "student_minus_teacher_kappa_ci95": [
+      -0.229,
+      -0.033
+    ],
+    "student_vs_teacher": {
+      "acc": 0.73,
+      "kappa": 0.586
+    },
+    "majority_baseline_acc": 0.315
+  },
+  "reg_f_5": {
+    "per_concern_choice": {
+      "excessive_calls": {
+        "chosen": "ensemble",
+        "cv_f1_vs_teacher": 0.573
+      },
+      "threats_or_harassment": {
+        "chosen": "ensemble",
+        "cv_f1_vs_teacher": 0.786
+      },
+      "third_party_contact": {
+        "chosen": "tfidf",
+        "cv_f1_vs_teacher": 0.668
+      },
+      "contact_at_work_or_inconvenient_time": {
+        "chosen": "tfidf",
+        "cv_f1_vs_teacher": 0.577
+      },
+      "debt_not_validated": {
+        "chosen": "ensemble",
+        "cv_f1_vs_teacher": 0.57
+      }
+    },
+    "student_vs_ref": {
+      "precision": 0.551,
+      "recall": 0.748,
+      "f1": 0.634,
+      "exact_set_match": 0.57,
+      "per_label": {
+        "excessive_calls": {
+          "ref_n": 27,
+          "cand_n": 39,
+          "f1": 0.606
+        },
+        "threats_or_harassment": {
+          "ref_n": 40,
+          "cand_n": 44,
+          "f1": 0.786
+        },
+        "third_party_contact": {
+          "ref_n": 19,
+          "cand_n": 23,
+          "f1": 0.667
+        },
+        "contact_at_work_or_inconvenient_time": {
+          "ref_n": 16,
+          "cand_n": 20,
+          "f1": 0.667
+        },
+        "debt_not_validated": {
+          "ref_n": 21,
+          "cand_n": 41,
+          "f1": 0.419
+        }
+      }
+    },
+    "teacher_vs_ref": {
+      "precision": 0.664,
+      "recall": 0.74,
+      "f1": 0.7,
+      "exact_set_match": 0.69,
+      "per_label": {
+        "excessive_calls": {
+          "ref_n": 27,
+          "cand_n": 24,
+          "f1": 0.824
+        },
+        "threats_or_harassment": {
+          "ref_n": 40,
+          "cand_n": 45,
+          "f1": 0.824
+        },
+        "third_party_contact": {
+          "ref_n": 19,
+          "cand_n": 20,
+          "f1": 0.769
+        },
+        "contact_at_work_or_inconvenient_time": {
+          "ref_n": 16,
+          "cand_n": 12,
+          "f1": 0.643
+        },
+        "debt_not_validated": {
+          "ref_n": 21,
+          "cand_n": 36,
+          "f1": 0.386
+        }
+      }
+    }
+  },
+  "reg_f_any": {
+    "student_vs_ref_f1": 0.741,
+    "teacher_vs_ref_f1": 0.8,
+    "ref_positive": 71
+  },
+  "speed": {
+    "cpu_ms_per_complaint": 50.7,
+    "teacher_gpu_s_per_complaint": 25
+  }
+}

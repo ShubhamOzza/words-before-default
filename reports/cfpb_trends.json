@@ -1,0 +1,306 @@
+{
+  "n": 28825,
+  "date_min": "2015-03-19",
+  "date_max": "2024-02-07",
+  "n_per_year": {
+    "2015": 2296,
+    "2016": 3263,
+    "2017": 3229,
+    "2018": 3040,
+    "2019": 2975,
+    "2020": 2913,
+    "2021": 3033,
+    "2022": 3575,
+    "2023": 4404,
+    "2024": 97
+  },
+  "partial_final_year_dropped": 2024,
+  "hardship_cause_mix": {
+    "n_2015_2019": 3819,
+    "n_2021_on": 2075,
+    "rows": [
+      {
+        "cause": "job_loss",
+        "2015-2019": 0.141,
+        "2015-2019 ci": [
+          0.129,
+          0.151
+        ],
+        "2021-2023": 0.156,
+        "2021-2023 ci": [
+          0.141,
+          0.171
+        ],
+        "change_pts": 1.6
+      },
+      {
+        "cause": "reduced_income",
+        "2015-2019": 0.032,
+        "2015-2019 ci": [
+          0.027,
+          0.038
+        ],
+        "2021-2023": 0.038,
+        "2021-2023 ci": [
+          0.03,
+          0.047
+        ],
+        "change_pts": 0.6
+      },
+      {
+        "cause": "medical",
+        "2015-2019": 0.099,
+        "2015-2019 ci": [
+          0.09,
+          0.109
+        ],
+        "2021-2023": 0.108,
+        "2021-2023 ci": [
+          0.095,
+          0.122
+        ],
+        "change_pts": 0.9
+      },
+      {
+        "cause": "unexpected_expense",
+        "2015-2019": 0.001,
+        "2015-2019 ci": [
+          0.0,
+          0.002
+        ],
+        "2021-2023": 0.0,
+        "2021-2023 ci": [
+          0.0,
+          0.0
+        ],
+        "change_pts": -0.1
+      },
+      {
+        "cause": "family_event",
+        "2015-2019": 0.0,
+        "2015-2019 ci": [
+          0.0,
+          0.0
+        ],
+        "2021-2023": 0.0,
+        "2021-2023 ci": [
+          0.0,
+          0.0
+        ],
+        "change_pts": 0.0
+      },
+      {
+        "cause": "income_timing",
+        "2015-2019": 0.002,
+        "2015-2019 ci": [
+          0.001,
+          0.003
+        ],
+        "2021-2023": 0.003,
+        "2021-2023 ci": [
+          0.001,
+          0.005
+        ],
+        "change_pts": 0.1
+      },
+      {
+        "cause": "unspecified_hardship",
+        "2015-2019": 0.661,
+        "2015-2019 ci": [
+          0.645,
+          0.676
+        ],
+        "2021-2023": 0.613,
+        "2021-2023 ci": [
+          0.593,
+          0.634
+        ],
+        "change_pts": -4.8
+      },
+      {
+        "cause": "other",
+        "2015-2019": 0.0,
+        "2015-2019 ci": [
+          0.0,
+          0.0
+        ],
+        "2021-2023": 0.0,
+        "2021-2023 ci": [
+          0.0,
+          0.0
+        ],
+        "change_pts": 0.0
+      }
+    ]
+  },
+  "model_free_issue_share": {
+    "struggling": {
+      "2015": 0.124,
+      "2016": 0.137,
+      "2017": 0.125,
+      "2018": 0.115,
+      "2019": 0.118,
+      "2020": 0.106,
+      "2021": 0.069,
+      "2022": 0.078,
+      "2023": 0.086
+    },
+    "fees": {
+      "2015": 0.102,
+      "2016": 0.116,
+      "2017": 0.155,
+      "2018": 0.219,
+      "2019": 0.184,
+      "2020": 0.194,
+      "2021": 0.155,
+      "2022": 0.175,
+      "2023": 0.196
+    },
+    "not_owed": {
+      "2015": 0.071,
+      "2016": 0.068,
+      "2017": 0.078,
+      "2018": 0.078,
+      "2019": 0.063,
+      "2020": 0.089,
+      "2021": 0.114,
+      "2022": 0.067,
+      "2023": 0.059
+    }
+  },
+  "student_vs_teacher_by_year": [
+    {
+      "year": 2015,
+      "n": 324.0,
+      "student_hardship": 0.247,
+      "teacher_hardship": 0.284,
+      "agreement": 0.88
+    },
+    {
+      "year": 2016,
+      "n": 475.0,
+      "student_hardship": 0.229,
+      "teacher_hardship": 0.259,
+      "agreement": 0.851
+    },
+    {
+      "year": 2017,
+      "n": 423.0,
+      "student_hardship": 0.27,
+      "teacher_hardship": 0.291,
+      "agreement": 0.837
+    },
+    {
+      "year": 2018,
+      "n": 434.0,
+      "student_hardship": 0.27,
+      "teacher_hardship": 0.297,
+      "agreement": 0.859
+    },
+    {
+      "year": 2019,
+      "n": 460.0,
+      "student_hardship": 0.283,
+      "teacher_hardship": 0.311,
+      "agreement": 0.887
+    },
+    {
+      "year": 2020,
+      "n": 380.0,
+      "student_hardship": 0.305,
+      "teacher_hardship": 0.342,
+      "agreement": 0.837
+    },
+    {
+      "year": 2021,
+      "n": 427.0,
+      "student_hardship": 0.199,
+      "teacher_hardship": 0.251,
+      "agreement": 0.862
+    },
+    {
+      "year": 2022,
+      "n": 473.0,
+      "student_hardship": 0.182,
+      "teacher_hardship": 0.233,
+      "agreement": 0.873
+    },
+    {
+      "year": 2023,
+      "n": 587.0,
+      "student_hardship": 0.215,
+      "teacher_hardship": 0.245,
+      "agreement": 0.862
+    },
+    {
+      "year": 2024,
+      "n": 16.0,
+      "student_hardship": 0.312,
+      "teacher_hardship": 0.312,
+      "agreement": 0.812
+    }
+  ],
+  "type_coverage_on_labelled": {
+    "dispute": {
+      "teacher_share": 0.122,
+      "student_share": 0.1203
+    },
+    "family_event": {
+      "teacher_share": 0.0065,
+      "student_share": 0.0
+    },
+    "fraud_claim": {
+      "teacher_share": 0.142,
+      "student_share": 0.1533
+    },
+    "income_timing": {
+      "teacher_share": 0.0113,
+      "student_share": 0.0008
+    },
+    "job_loss": {
+      "teacher_share": 0.0348,
+      "student_share": 0.0423
+    },
+    "medical": {
+      "teacher_share": 0.0233,
+      "student_share": 0.024
+    },
+    "none": {
+      "teacher_share": 0.2801,
+      "student_share": 0.2956
+    },
+    "other": {
+      "teacher_share": 0.0123,
+      "student_share": 0.0
+    },
+    "reduced_income": {
+      "teacher_share": 0.0245,
+      "student_share": 0.015
+    },
+    "servicing_error": {
+      "teacher_share": 0.1793,
+      "student_share": 0.2008
+    },
+    "unexpected_expense": {
+      "teacher_share": 0.0148,
+      "student_share": 0.0003
+    },
+    "unspecified_hardship": {
+      "teacher_share": 0.1493,
+      "student_share": 0.1478
+    }
+  },
+  "causes_student_cannot_detect": [
+    "family_event",
+    "income_timing",
+    "other",
+    "unexpected_expense"
+  ],
+  "caveats": [
+    "Complaints are a self-selected sample of borrowers, not the borrower population.",
+    "CFPB product/issue menus changed over time (e.g. 2017 redesign).",
+    "Student labels agree with the reference at kappa ~0.5: read changes, not levels.",
+    "The student almost never predicts rare causes (see causes_student_cannot_detect); the cause mix is only meaningful for job_loss, medical, reduced_income, unspecified.",
+    "Narratives end Feb-2024: as of Nov-2026 the CFPB API and bulk file carry no narrative column, so we use a public mirror (BEE-spoke-data/consumer-finance-complaints)."
+  ]
+}

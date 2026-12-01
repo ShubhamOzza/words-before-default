@@ -1,0 +1,437 @@
+{
+  "population": "delinquent",
+  "n_train": 4342,
+  "bad_train": 0.5841,
+  "n_test": 3342,
+  "n_stress": 2710,
+  "bad_test": 0.5622,
+  "bad_stress": 0.6033,
+  "test LR BASE": {
+    "auc": 0.5805,
+    "ks": 0.1247,
+    "brier": 0.2429,
+    "log_loss": 0.6793,
+    "ece": 0.0355
+  },
+  "test GBM BASE": {
+    "auc": 0.5766,
+    "ks": 0.122,
+    "brier": 0.2423,
+    "log_loss": 0.6778,
+    "ece": 0.0254,
+    "cv_auc_train": 0.5723,
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.020065973370862557,
+      "num_leaves": 4,
+      "min_child_samples": 41,
+      "subsample": 0.6880860917084537,
+      "colsample_bytree": 0.698390028262379,
+      "reg_lambda": 0.8168950005964059,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.421,
+      0.494,
+      0.512,
+      0.536,
+      0.584,
+      0.572,
+      0.617,
+      0.617,
+      0.65,
+      0.621
+    ],
+    "calibrated_platt": {
+      "auc": 0.5766,
+      "ks": 0.122,
+      "brier": 0.2422,
+      "log_loss": 0.6774,
+      "ece": 0.0252
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5777,
+      "ks": 0.1189,
+      "brier": 0.2424,
+      "log_loss": 0.6813,
+      "ece": 0.0283
+    }
+  },
+  "stress LR BASE": {
+    "auc": 0.643,
+    "ks": 0.228,
+    "brier": 0.2589,
+    "log_loss": 0.7175,
+    "ece": 0.1869
+  },
+  "stress GBM BASE": {
+    "auc": 0.5289,
+    "ks": 0.0578,
+    "brier": 0.2418,
+    "log_loss": 0.6766,
+    "ece": 0.063,
+    "cv_auc_train": 0.5723,
+    "params": {
+      "n_estimators": 300,
+      "learning_rate": 0.020065973370862557,
+      "num_leaves": 4,
+      "min_child_samples": 41,
+      "subsample": 0.6880860917084537,
+      "colsample_bytree": 0.698390028262379,
+      "reg_lambda": 0.8168950005964059,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.502,
+      0.609,
+      0.598,
+      0.653,
+      0.587,
+      0.642,
+      0.601,
+      0.557,
+      0.572,
+      0.712
+    ],
+    "calibrated_platt": {
+      "auc": 0.5289,
+      "ks": 0.0578,
+      "brier": 0.24,
+      "log_loss": 0.673,
+      "ece": 0.0529
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5319,
+      "ks": 0.0578,
+      "brier": 0.2406,
+      "log_loss": 0.6823,
+      "ece": 0.0581
+    }
+  },
+  "test LR +REASON": {
+    "auc": 0.5947,
+    "ks": 0.1456,
+    "brier": 0.241,
+    "log_loss": 0.6757,
+    "ece": 0.0424
+  },
+  "test GBM +REASON": {
+    "auc": 0.5907,
+    "ks": 0.1314,
+    "brier": 0.2403,
+    "log_loss": 0.6736,
+    "ece": 0.0304,
+    "cv_auc_train": 0.5921,
+    "params": {
+      "n_estimators": 250,
+      "learning_rate": 0.01806956894065355,
+      "num_leaves": 4,
+      "min_child_samples": 43,
+      "subsample": 0.609807454493614,
+      "colsample_bytree": 0.8068158245856601,
+      "reg_lambda": 3.9973521492485204,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.4,
+      0.47,
+      0.533,
+      0.572,
+      0.545,
+      0.56,
+      0.569,
+      0.641,
+      0.677,
+      0.657
+    ],
+    "calibrated_platt": {
+      "auc": 0.5907,
+      "ks": 0.1314,
+      "brier": 0.2403,
+      "log_loss": 0.6736,
+      "ece": 0.0301
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5903,
+      "ks": 0.125,
+      "brier": 0.2405,
+      "log_loss": 0.6742,
+      "ece": 0.0397
+    },
+    "gain_share_top10": {
+      "hardship_type": 0.176,
+      "revol_util": 0.137,
+      "balance_frac": 0.101,
+      "months_on_book": 0.096,
+      "delinq_2yrs": 0.058,
+      "emp_length": 0.051,
+      "revol_bal": 0.041,
+      "plan_pay_to_instalment": 0.035,
+      "dti": 0.031,
+      "total_acc": 0.027
+    }
+  },
+  "stress LR +REASON": {
+    "auc": 0.6514,
+    "ks": 0.2303,
+    "brier": 0.2516,
+    "log_loss": 0.7012,
+    "ece": 0.1697
+  },
+  "stress GBM +REASON": {
+    "auc": 0.5776,
+    "ks": 0.1109,
+    "brier": 0.2352,
+    "log_loss": 0.663,
+    "ece": 0.0189,
+    "cv_auc_train": 0.5921,
+    "params": {
+      "n_estimators": 250,
+      "learning_rate": 0.01806956894065355,
+      "num_leaves": 4,
+      "min_child_samples": 43,
+      "subsample": 0.609807454493614,
+      "colsample_bytree": 0.8068158245856601,
+      "reg_lambda": 3.9973521492485204,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.454,
+      0.539,
+      0.583,
+      0.605,
+      0.587,
+      0.598,
+      0.638,
+      0.631,
+      0.686,
+      0.712
+    ],
+    "calibrated_platt": {
+      "auc": 0.5776,
+      "ks": 0.1109,
+      "brier": 0.2351,
+      "log_loss": 0.6628,
+      "ece": 0.0171
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5773,
+      "ks": 0.101,
+      "brier": 0.2354,
+      "log_loss": 0.6634,
+      "ece": 0.0213
+    }
+  },
+  "test LR +REASON_LC9": {
+    "auc": 0.5954,
+    "ks": 0.1504,
+    "brier": 0.2411,
+    "log_loss": 0.6759,
+    "ece": 0.0398
+  },
+  "test GBM +REASON_LC9": {
+    "auc": 0.588,
+    "ks": 0.1285,
+    "brier": 0.2405,
+    "log_loss": 0.6741,
+    "ece": 0.0298,
+    "cv_auc_train": 0.5949,
+    "params": {
+      "n_estimators": 200,
+      "learning_rate": 0.02002822100641405,
+      "num_leaves": 6,
+      "min_child_samples": 21,
+      "subsample": 0.6040814062161017,
+      "colsample_bytree": 0.5988693070563263,
+      "reg_lambda": 2.0054203004714104,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.376,
+      0.497,
+      0.545,
+      0.545,
+      0.536,
+      0.581,
+      0.596,
+      0.629,
+      0.632,
+      0.687
+    ],
+    "calibrated_platt": {
+      "auc": 0.588,
+      "ks": 0.1285,
+      "brier": 0.2405,
+      "log_loss": 0.674,
+      "ece": 0.0282
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5856,
+      "ks": 0.1205,
+      "brier": 0.2406,
+      "log_loss": 0.6742,
+      "ece": 0.031
+    }
+  },
+  "stress LR +REASON_LC9": {
+    "auc": 0.6491,
+    "ks": 0.2294,
+    "brier": 0.2506,
+    "log_loss": 0.6985,
+    "ece": 0.1649
+  },
+  "stress GBM +REASON_LC9": {
+    "auc": 0.5638,
+    "ks": 0.0967,
+    "brier": 0.2373,
+    "log_loss": 0.6675,
+    "ece": 0.041,
+    "cv_auc_train": 0.5949,
+    "params": {
+      "n_estimators": 200,
+      "learning_rate": 0.02002822100641405,
+      "num_leaves": 6,
+      "min_child_samples": 21,
+      "subsample": 0.6040814062161017,
+      "colsample_bytree": 0.5988693070563263,
+      "reg_lambda": 2.0054203004714104,
+      "subsample_freq": 1
+    },
+    "decile_bad_rate": [
+      0.465,
+      0.531,
+      0.631,
+      0.616,
+      0.613,
+      0.539,
+      0.631,
+      0.635,
+      0.697,
+      0.675
+    ],
+    "calibrated_platt": {
+      "auc": 0.5638,
+      "ks": 0.0967,
+      "brier": 0.237,
+      "log_loss": 0.6669,
+      "ece": 0.0379
+    },
+    "calibrated_isotonic": {
+      "auc": 0.5614,
+      "ks": 0.0945,
+      "brier": 0.2377,
+      "log_loss": 0.6683,
+      "ece": 0.0388
+    }
+  },
+  "lift": {
+    "LR +REASON | TEST": {
+      "n": 3342,
+      "delta_auc": 0.0142,
+      "ci95": [
+        0.0036,
+        0.025
+      ],
+      "share_le0": 0.005
+    },
+    "LR +REASON_LC9 | TEST": {
+      "n": 3342,
+      "delta_auc": 0.0149,
+      "ci95": [
+        0.0037,
+        0.0262
+      ],
+      "share_le0": 0.005
+    },
+    "LR +REASON | TEST 16+ days late at start": {
+      "n": 1943,
+      "delta_auc": 0.0162,
+      "ci95": [
+        0.0004,
+        0.0313
+      ],
+      "share_le0": 0.022
+    },
+    "LR +REASON_LC9 | TEST 16+ days late at start": {
+      "n": 1943,
+      "delta_auc": 0.0171,
+      "ci95": [
+        0.0007,
+        0.0331
+      ],
+      "share_le0": 0.019
+    },
+    "GBM +REASON | TEST": {
+      "n": 3342,
+      "delta_auc": 0.014,
+      "ci95": [
+        0.0024,
+        0.0268
+      ],
+      "share_le0": 0.007
+    },
+    "GBM +REASON_LC9 | TEST": {
+      "n": 3342,
+      "delta_auc": 0.0114,
+      "ci95": [
+        -0.0003,
+        0.0233
+      ],
+      "share_le0": 0.028
+    },
+    "GBM +REASON | TEST 16+ days late at start": {
+      "n": 1943,
+      "delta_auc": 0.0148,
+      "ci95": [
+        -0.0007,
+        0.0305
+      ],
+      "share_le0": 0.032
+    },
+    "GBM +REASON_LC9 | TEST 16+ days late at start": {
+      "n": 1943,
+      "delta_auc": 0.0131,
+      "ci95": [
+        -0.003,
+        0.0292
+      ],
+      "share_le0": 0.055
+    },
+    "LR +REASON | STRESS": {
+      "n": 2710,
+      "delta_auc": 0.0085,
+      "ci95": [
+        0.001,
+        0.0162
+      ],
+      "share_le0": 0.01
+    },
+    "LR +REASON_LC9 | STRESS": {
+      "n": 2710,
+      "delta_auc": 0.0061,
+      "ci95": [
+        -0.0019,
+        0.0146
+      ],
+      "share_le0": 0.067
+    },
+    "GBM +REASON | STRESS": {
+      "n": 2710,
+      "delta_auc": 0.0487,
+      "ci95": [
+        0.0341,
+        0.0622
+      ],
+      "share_le0": 0.0
+    },
+    "GBM +REASON_LC9 | STRESS": {
+      "n": 2710,
+      "delta_auc": 0.0349,
+      "ci95": [
+        0.021,
+        0.0479
+      ],
+      "share_le0": 0.0
+    }
+  }
+}
